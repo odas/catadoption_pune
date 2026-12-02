@@ -145,7 +145,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   house doorway) · Kitten food · Cat hair · Accidents · Bigger buys. The first chip, "↻ Reorder", shows only the cards
   marked `data-runs` (what a cat uses up). **Every card has an address**, `shop.html#<id>`, for a Story link or a video
   description, ringed on arrival: `carrier` `day-one-litter` `bowl` `scratch-pads` `pee-pads` `wipes` `scoop` · `net` ·
-  `covered-box` `steel-box` `auto-litter-box` · `petcrux` `hipkoo` `foodie-puppies` · `kitten-pouches` `kitten-dry`
+  `hop-in` `covered-box` `steel-box` `auto-litter-box` · `petcrux` `hipkoo` `foodie-puppies` · `kitten-pouches` `kitten-dry`
   `mother-babycat` `rc-kitten` · `lint-roller` `brush` `vacuum` `mop` · `mattress-protector` · `cat-tree` `camera`
   `feeder`. Don't rename one once a link carries it.
 - **A guide can open with its own Short as a silent clip** (2026-10-23; the day-one guide first, 2026-09-11):
