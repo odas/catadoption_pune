@@ -12,9 +12,16 @@
 <meta property="og:image" content="https://catadoption.in/assets/medallion.jpg">
 <meta property="og:url" content="https://catadoption.in/resources.html">
 <meta property="og:type" content="website">
+<style>
+.urgent-links{display:flex;flex-wrap:wrap;gap:0 1.5rem;}
+.urgent-links a{display:flex;align-items:center;min-height:44px;}
+.page-hero + .res-grid{padding-top:1.25rem;}
+@media(max-width:620px){.page-hero.page-hero--sky.page-hero--compact{padding-block:0.9rem 1.15rem;margin-bottom:12px;}}
+#urgent,#newborn,#ngo-directory{scroll-margin-top:1rem;}
+</style>
 <link rel="preload" href="assets/fonts/hind-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/martel-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=d71ffe57">
+<link rel="stylesheet" href="assets/style.css?v=a78341b7">
 </head>
 <body>
 
@@ -30,10 +37,14 @@
   </nav>
 </header>
 
-<section class="page-hero page-hero--sky page-hero--wide">
+<section class="page-hero page-hero--sky page-hero--compact">
   <p class="crumb"><a href="./">Home</a> › Emergency &amp; NGOs</p>
   <h1>Emergency &amp; NGOs</h1>
   <p class="sub"><strong>We are not equipped for urgent cases.</strong> We are just volunteers, not an NGO.</p>
+  <nav class="hero-door urgent-links" aria-label="Urgent cases">
+    <a href="#urgent">Hurt or in danger?&nbsp;↓</a>
+    <a href="#newborn">Newborn with no mother?&nbsp;↓</a>
+  </nav>
 </section>
 
 <div class="res-grid">
@@ -43,13 +54,13 @@
     <p class="go"><a href="found-kitten-pune.html">Read this first&nbsp;→</a></p>
   </div>
 
-  <div class="res-card res-card--act res-card--wide">
+  <div class="res-card res-card--act res-card--wide" id="urgent" tabindex="-1">
     <h2>URGENT IS:</h2>
-    <p><strong>Hurt, bleeding, can't stand, or in danger right now</strong> (a road, a drain, dogs). Try the numbers below. We have been told many might not ring, or nobody picks up. Often the person who found the cat is its best chance. Indies are tough, and many people here go out of their way.</p>
-    <p><strong>A newborn with no mother</strong> (eyes shut, can't walk). It can't pee or poo on its own and won't survive without her. Look for her first. She is almost always close.</p>
+    <p><strong>Hurt, bleeding, can't stand, or in danger right now</strong> (a road, a drain, dogs). <a href="#ngo-directory">Try the numbers below.</a> We have been told many might not ring, or nobody picks up. Often the person who found the cat is its best chance. Indies are tough, and many people here go out of their way.</p>
+    <p id="newborn" tabindex="-1"><strong>A newborn with no mother</strong> (eyes shut, can't walk). It can't pee or poo on its own and won't survive without her. Look for her first. She is almost always close.</p>
   </div>
 
-  <div class="res-card">
+  <div class="res-card" id="ngo-directory" tabindex="-1">
     <h2><img class="ico" src="assets/art/ico-phone.svg" alt="" aria-hidden="true" width="34" height="34"> NGO directory, Pune and PCMC</h2>
     <!-- Only numbers each NGO publishes itself; no one's personal number, even when their organisation publishes it. Re-check before adding one. -->
     <p>Lines are busy. If nobody picks up, try the next one.</p>
@@ -110,7 +121,7 @@
 <footer>
   <strong>catadoption_pune</strong>
   Volunteer-run virtual adoption network — not an NGO, not a shelter.<br>
-  No public phone number or physical address. For urgent cases, contact a registered NGO above.
+  No public phone number or physical address. For urgent cases, <a href="#ngo-directory">contact a registered NGO above</a>.
   <div class="foot-links">
     <a href="https://www.instagram.com/catadoption_pune/">Instagram</a>
     <a href="https://www.facebook.com/profile.php?id=61561193797883">Facebook</a>

@@ -129,8 +129,9 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   is allowed for the bigger buys, until their guide exists; the scratcher pack's card links to the day-one guide,
   which names a cardboard scratcher without linking one (owner's call, 2026-09-28). The nav carries "Shop" on every page
   except `resources.html` (owner's call, 2026-09-26; the emergency page keeps nothing about money, as with
-  the footer's paid-for link), placed after Emergency so Shop is the item a phone's one-row menu cuts off. At 390 px
-  Emergency itself is clipped at the right edge; the owner accepts that (2026-11-16), as many sites do it. A video's end card will say `catadoption.in/shop`,
+  the footer's paid-for link), placed after Emergency so Shop is the item a phone's one-row menu cuts off. On a phone the gap between links
+  shrinks with the screen, so from about 340 px up Emergency shows whole and the start of the next link peeks out,
+  which is what says the row scrolls (2026-12-14; before that Emergency was clipped, accepted 2026-11-16). A video's end card will say `catadoption.in/shop`,
   so the path stays once that video is up. **The goods come first on the screen** (owner, 2026-10-23: *"Too much
   text. Rarely see it like this on any website"*): the disclosure is one small paragraph in the banner (her fuller words since
   2026-11-16, with the banner tightened on phones to make room), still above the
