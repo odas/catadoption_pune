@@ -20,7 +20,8 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   before adding or changing it. The line about a hurt cat says honestly that help is thin and many numbers may not
   ring; keep it honest when editing, and don't turn it into a promise that someone will come.
 - **Fonts come from this site, not from Google** (`assets/fonts/`, the `@font-face` block at the top of
-  `assets/style.css`, licence in `assets/fonts/OFL.txt`). Every page preloads Hind 400 and Martel 700. Don't
+  `assets/style.css`, licence in `assets/fonts/OFL.txt`). Every page preloads Hind 400 and Martel 700. `resources.html`
+  also preloads Hind 600, the weight of its jump links in the top, so its first card doesn't jump when that font arrives. Don't
   add a `fonts.googleapis.com` link back: it slowed every page and sent each visitor's address to Google.
   A new weight means downloading its files the same way, not linking Google for it.
 - **The stylesheet link carries a version tag**, `assets/style.css?v=<first 8 of its sha256>`, so a returning visitor
