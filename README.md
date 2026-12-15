@@ -107,7 +107,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   three silently — which is why replacing it with a busy phone snapshot broke the page on
   2026-09-14 without a single line of CSS changing. Judge a candidate by scrolling it, not by
   looking at it. (Measured 2026-09-15: four candidates stepped through the same scroll positions
-  at 390px, where most of the traffic is.)
+  at 390px, the phone check's width then; since 2026-12-14 it is 360 and 393, the commonest widths.)
 
 - **The footer's `<p class="trust">` line is GENERATED — do not hand-edit it.** The three
   figures in it (Google rating and reviews, Instagram followers, cats rehomed) are written into
