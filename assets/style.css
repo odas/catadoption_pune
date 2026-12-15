@@ -369,6 +369,8 @@ footer strong{font-family:var(--font-head);color:var(--white);font-size:1rem;dis
   .pin{height:100vh;height:100lvh;}
   .hero-copy{width:100%;flex-basis:100%;padding:0 7vw;}
   .hero-copy h1{font-size:clamp(1.9rem,10.2cqw,3rem);}
+  /* Keep each phrase together where it fits, and let enlarged text break at spaces. */
+  .hero-copy h1 .l{white-space:normal;text-wrap:balance;}
   .glass{width:100%;margin:0;}
   .how{padding:2.8rem 7vw;}
   .how-inner{display:block;}
@@ -389,10 +391,11 @@ footer strong{font-family:var(--font-head);color:var(--white);font-size:1rem;dis
   /* The nav was three wrapped tiers — 155px of a 608px hero, with ink links sitting on
      whatever the photo happened to be. One row, scrollable, every link kept. */
   .nav{padding:0.7rem 5vw;gap:0.6rem;}
+  .nav .brand{font-size:min(1.05rem,7vw);}
   /* the fade at the right edge says the row scrolls; the padding lets the last link clear it */
-  .nav nav{flex-wrap:nowrap;overflow-x:auto;scroll-padding-right:7.5rem;gap:clamp(0.4rem,19vw - 4rem,1.25rem);font-size:0.85rem;width:calc(100% + 5vw);margin-right:-5vw;padding:0.2rem 2.4rem 0.4rem 0.1rem;
+  .nav nav{flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:min(7.5rem,48%);gap:clamp(0.4rem,19vw - 4rem,1.25rem);font-size:0.85rem;width:calc(100% + 5vw);margin-right:-5vw;padding:0.2rem 2.4rem 0.4rem 0.1rem;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask:linear-gradient(90deg,#000 calc(100% - 1.25rem),transparent);mask:linear-gradient(90deg,#000 calc(100% - 1.25rem),transparent);}
+    -webkit-mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent);}
   .nav nav::-webkit-scrollbar{display:none;}
   .nav nav a{flex:none;}
   .nav nav a.pill{padding:0.2rem 0.85rem;min-height:32px;box-shadow:2px 2px 0 var(--ink);}
@@ -404,8 +407,8 @@ footer strong{font-family:var(--font-head);color:var(--white);font-size:1rem;dis
   .pin--hero img{position:relative;inset:auto;order:2;flex:1 1 0;min-height:66vw;height:0;width:118%;margin:0.5rem 0 -5% -9%;opacity:1;
     object-fit:contain;object-position:center bottom;transform-origin:top center;}
   .hero-copy{position:relative;order:1;flex:0 0 auto;
-    padding-top:calc(102px + env(safe-area-inset-top,0px));}
-  .hero-copy .eyebrow{color:var(--ink);opacity:0.85;}
+    padding-top:calc(max(102px,6.375rem) + env(safe-area-inset-top,0px));}
+  .hero-copy .eyebrow{color:var(--ink);opacity:0.85;letter-spacing:min(0.12em,0.65vw);}
   /* seven centred lines is not a paragraph on a 390px screen */
   .band--peri .band-inner{text-align:left;}
   .band p{margin:0;}

@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/fonts/hind-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/martel-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=a78341b7">
+<link rel="stylesheet" href="assets/style.css?v=afabbab1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,7 +82,7 @@
 
 <!-- how it works: the three drawn steps on their own paper section, like the cat card's back; the band above says why there is no shelter -->
 <section class="how">
-  <div class="how-inner reveal">
+  <div class="how-inner" data-reveal>
     <h2>How an indie cat finds a home here.</h2>
     <!-- The drawings between art: markers are generated from the same library as the videos. Do not edit them here; the next run overwrites them. -->
     <!-- art:defs -->
@@ -203,12 +203,12 @@
 
 <!-- the other half of the work: guides and videos for after the cat comes home. The line on how the site is paid for sits below the adoption ask, not here -->
 <section class="living">
-  <div class="reveal">
+  <div data-reveal>
     <h2>Living with an indie cat</h2>
     <p class="lede">I also write and film what I've learned keeping indie cats in a Pune flat: the first day home, litter, food, cat hair.</p>
   </div>
   <!-- the cats' house doorway: its stills are cut from the house page itself, so they stay to scale; no Amazon link here, the house page carries those -->
-  <a class="house-door reveal" href="cats-house.html">
+  <a class="house-door" data-reveal href="cats-house.html">
     <span class="house-door-pics" aria-hidden="true">
       <img src="assets/house-door/house-door-cafe.webp" alt="" width="800" height="529" loading="lazy">
       <img src="assets/house-door/house-door-lounge.webp" alt="" width="800" height="529" loading="lazy">
@@ -226,7 +226,7 @@
       <span class="btn">Step inside →</span>
     </span>
   </a>
-  <div class="seen seen--list reveal">
+  <div class="seen seen--list" data-reveal>
     <a class="seen-tile seen-tile--wide" href="https://www.youtube.com/watch?v=qNQqJXc0_uU">
       <span class="seen-pic"><img src="assets/home-video-day-one.jpg" alt="" width="800" height="450" loading="lazy"></span>
       <span class="seen-cap">Watch: A new cat's first day home in Pune, the 5 things to have ready (3 minutes)</span>
@@ -240,7 +240,7 @@
       <span class="seen-cap">Read: 3 cat litters, one water test, and how each one clumped</span>
     </a>
   </div>
-  <div class="living-go reveal">
+  <div class="living-go" data-reveal>
     <a class="btn" href="learn.html">Care guides</a>
     <a class="btn" href="shop.html">The shop</a>
   </div>
@@ -248,14 +248,14 @@
 
 <!-- the closing ask, then where to see more -->
 <section class="cta">
-  <div class="reveal">
+  <div data-reveal>
     <h2>Make space for one. They'll take care of the rest.</h2>
       <p class="promise">Adoption is free — a cat is not a commodity.</p>
       <a class="btn" href="adoptable.html">Meet the cats</a>
       <span class="alt">Ready to adopt? <a href="adopter-form.html">Start with the adopter form</a></span>
       <span class="alt">Rescuer with a cat to place? <a href="send-a-cat.html">Send us a cat</a></span>
   </div>
-  <div class="seen reveal">
+  <div class="seen" data-reveal>
     <a class="seen-tile seen-tile--insta" href="https://www.instagram.com/catadoption_pune/">
       <span class="seen-pic"><img src="assets/medallion.jpg" alt="" width="400" height="400" loading="lazy"></span>
       <span class="seen-cap">@catadoption_pune on Instagram. New cats post here too.</span>
@@ -322,9 +322,27 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(z
 addEventListener('resize',fadeHero);
 zoom();
 
-// fade-rise reveals
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Only hide a section once the observer has seen it off screen.
+if(!reduce && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting){
+        target.classList.add('in');
+        io.unobserve(target);
+      }else if(!target.classList.contains('in')){
+        target.classList.add('reveal');
+      }
+    }
+  },{threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>{
+    el.addEventListener('focusin',()=>{
+      el.classList.remove('reveal');
+      el.classList.add('in');
+      io.unobserve(el);
+    },{once:true});
+    io.observe(el);
+  });
+}
 </script>
 <script defer src="assets/analytics.js"></script>
 </body>
