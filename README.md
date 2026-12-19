@@ -167,7 +167,10 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   added to `sitemap.xml`.
 - **Each guide shares with its own picture**, `assets/share/<page>.jpg`: 1200×630, its top photo or drawn card, its
   heading, and `catadoption.in` beside `@catadoption_pune`. A script kept outside this repo makes them, so a changed
-  heading means remaking the card. Keep each under 300 KB, because WhatsApp shows only a small thumbnail above that.
+  heading means remaking the card. One exception is `found-kitten-pune.html`. Its share title and
+  `assets/share/found-kitten-pune-danger.jpg` say to check for danger first. Keep this separate card
+  because the page heading alone omits the exception just below it. Skip this guide in bulk rebuilds.
+  Keep each under 300 KB, because WhatsApp shows only a small thumbnail above that.
   `learn.html` and `shop.html` have one each too (2026-11-16), made by the same script, since their addresses travel in
   Stories and end cards. The medallion stays the picture for the other pages.
 - **A guide's "Updated" date is its `sitemap.xml` `lastmod`**, shown in the byline and repeated as `dateModified` in the
