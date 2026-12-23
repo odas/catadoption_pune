@@ -244,9 +244,14 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   The page carries its own styles and a small script: today's age on a card, a photo opened whole, Share,
   and a folded box that opens when a link points into it. With no script every link still works, and a photo
   opens as a plain file. A cat that has found a home stays on the page as a small tile, with none of its
-  rescuer's details anywhere in the source. `assets/cats/thumbs/` holds the tiles' square copies, written by
-  the same build; a closed cat keeps one photo. Taps on Call, WhatsApp, Instagram and Share are counted by
-  name only, never with a person or a number.
+  rescuer's details anywhere in the source. `assets/cats/thumbs/` holds small copies, written by the same build: a
+  square for a closed cat, who keeps one photo, and two sizes of each open cat's photos, which the cards show. A tapped
+  photo opens the full file. Taps on Call, WhatsApp, Instagram and Share are counted by name, and a tap that reaches for a
+  rescuer also counts for that cat's card, never with a person or a number.
+- **Built for slow phones (2026-12-23); keep these when changing the board or Home.** On a phone the first cat's photo
+  loads alone and the script then lets the others in (`.cat-grid.go`); with no script they all load at once. Before, ten
+  photos shared the connection and the first cat took about 11 seconds on a slow one, against about 2 now. Home asks Chrome
+  to fetch the board's page early (`speculationrules`, eagerness `eager`: `moderate` never fired at phone size).
 - **`cat-scratching-pune-flat.html` is generated too**, the article and its clickable scratcher scene
   (`<section id="cats-scratcher-house">`) from the private working copy. Its scene images in `assets/scratching/` are
   compressed copies of drawings kept outside this repo. The cats and scratchers share one scale, so a hand edit that

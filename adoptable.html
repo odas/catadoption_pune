@@ -69,6 +69,12 @@
   .cat-ph{flex:none;min-width:0;width:100%;display:block;scroll-snap-align:start;cursor:zoom-in}
   .cat-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;display:block}
   .cat-gal--2 .cat-ph,.cat-gal--3 .cat-ph{width:88%}
+  /* On a phone the first cat's photo loads alone; the script adds .go once it is in, or at the first scroll.
+     A hidden lazy photo is not fetched. The frame keeps its shape, so nothing moves. */
+  @media (max-width:699px) and (scripting:enabled){
+    .cat-ph{aspect-ratio:4/5}
+    .cat-grid:not(.go) .cat-ph img[loading="lazy"]{display:none}
+  }
   .cat-gal--2 .cat-ph:last-child,.cat-gal--3 .cat-ph:last-child{scroll-snap-align:end}
   .cat-ph:focus-visible{outline:3px solid var(--peri);outline-offset:-3px}
   .cat-nopic{aspect-ratio:4/5;display:grid;place-items:center;background:var(--sky)}
@@ -269,7 +275,7 @@
 
   <div class="cat-grid">
     <article class="cat" id="CP-582B">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-582B-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-582B-1.jpg" alt="1 cat (&quot;Meeku&quot;), looking for a home in Pune" width="1080" height="810" fetchpriority="high"></a><a class="cat-ph" href="assets/cats/CP-582B-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-582B-2.jpg" alt="" width="1080" height="810" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-582B-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-582B-3.jpg" alt="" width="1080" height="810" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-582B-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-582B-1.jpg" srcset="assets/cats/thumbs/CP-582B-1-480.webp 800w, assets/cats/thumbs/CP-582B-1-720.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 340px" alt="1 cat (&quot;Meeku&quot;), looking for a home in Pune" width="1080" height="810" fetchpriority="high"></a><a class="cat-ph" href="assets/cats/CP-582B-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-582B-2.jpg" srcset="assets/cats/thumbs/CP-582B-2-480.webp 800w, assets/cats/thumbs/CP-582B-2-720.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1080" height="810" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-582B-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-582B-3.jpg" srcset="assets/cats/thumbs/CP-582B-3-480.webp 800w, assets/cats/thumbs/CP-582B-3-720.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1080" height="810" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (&quot;Meeku&quot;)</h2>
         
@@ -280,7 +286,7 @@
       </div>
     </article>
     <article class="cat" id="CP-1A24">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-1A24-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-1A24-1.jpg" alt="1 kitten, looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1A24-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-1A24-2.jpg" alt="" width="960" height="1280" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1A24-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-1A24-3.jpg" alt="" width="960" height="1280" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-1A24-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-1A24-1.jpg" srcset="assets/cats/thumbs/CP-1A24-1-480.webp 480w, assets/cats/thumbs/CP-1A24-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten, looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1A24-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-1A24-2.jpg" srcset="assets/cats/thumbs/CP-1A24-2-480.webp 480w, assets/cats/thumbs/CP-1A24-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="960" height="1280" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1A24-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-1A24-3.jpg" srcset="assets/cats/thumbs/CP-1A24-3-480.webp 480w, assets/cats/thumbs/CP-1A24-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="960" height="1280" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten</h2>
         
@@ -291,7 +297,7 @@
       </div>
     </article>
     <article class="cat" id="CP-60BB">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-60BB-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-60BB-1.jpg" alt="2 kittens (&quot;Pepper&quot; and &quot;Toasty&quot;), looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-60BB-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-60BB-2.jpg" alt="" width="1080" height="1436" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-60BB-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-60BB-3.jpg" alt="" width="1080" height="1440" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-60BB-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-60BB-1.jpg" srcset="assets/cats/thumbs/CP-60BB-1-480.webp 480w, assets/cats/thumbs/CP-60BB-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="2 kittens (&quot;Pepper&quot; and &quot;Toasty&quot;), looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-60BB-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-60BB-2.jpg" srcset="assets/cats/thumbs/CP-60BB-2-480.webp 480w, assets/cats/thumbs/CP-60BB-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1436" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-60BB-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-60BB-3.jpg" srcset="assets/cats/thumbs/CP-60BB-3-480.webp 480w, assets/cats/thumbs/CP-60BB-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1440" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">2 kittens (&quot;Pepper&quot; and &quot;Toasty&quot;)</h2>
         
@@ -310,7 +316,7 @@
       </ul>
     </aside>
     <article class="cat" id="CP-EA11">
-      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-EA11-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-EA11-1.jpg" alt="2 kittens (&quot;Keju&quot; and &quot;Mojo&quot;), looking for a home in Pune" width="1080" height="1165" loading="lazy"></a></div></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-EA11-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-EA11-1.jpg" srcset="assets/cats/thumbs/CP-EA11-1-480.webp 556w, assets/cats/thumbs/CP-EA11-1-720.webp 834w" sizes="(max-width:560px) calc((100vw - 32px) * 1.159), 340px" alt="2 kittens (&quot;Keju&quot; and &quot;Mojo&quot;), looking for a home in Pune" width="1080" height="1165" loading="lazy"></a></div></div>
       <div class="cat-body">
         <h2 class="cat-title">2 kittens (&quot;Keju&quot; and &quot;Mojo&quot;)</h2>
         
@@ -321,7 +327,7 @@
       </div>
     </article>
     <article class="cat" id="CP-F20D">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-F20D-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-F20D-1.jpg" alt="1 cat (&quot;Pichu&quot;), looking for a home in Pune" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-F20D-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-F20D-2.jpg" alt="" width="1280" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-F20D-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-F20D-3.jpg" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-F20D-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-F20D-1.jpg" srcset="assets/cats/thumbs/CP-F20D-1-480.webp 480w, assets/cats/thumbs/CP-F20D-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 cat (&quot;Pichu&quot;), looking for a home in Pune" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-F20D-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-F20D-2.jpg" srcset="assets/cats/thumbs/CP-F20D-2-480.webp 800w, assets/cats/thumbs/CP-F20D-2-720.webp 1200w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1280" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-F20D-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-F20D-3.jpg" srcset="assets/cats/thumbs/CP-F20D-3-480.webp 480w, assets/cats/thumbs/CP-F20D-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (&quot;Pichu&quot;)</h2>
         
@@ -332,7 +338,7 @@
       </div>
     </article>
     <article class="cat" id="CP-3648">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-3648-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-3648-1.jpg" alt="4 kittens, looking for a home in Pune" width="1539" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3648-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-3648-2.jpg" alt="" width="1539" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3648-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-3648-3.jpg" alt="" width="1539" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-3648-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-3648-1.jpg" srcset="assets/cats/thumbs/CP-3648-1-480.webp 480w, assets/cats/thumbs/CP-3648-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="4 kittens, looking for a home in Pune" width="1539" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3648-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-3648-2.jpg" srcset="assets/cats/thumbs/CP-3648-2-480.webp 480w, assets/cats/thumbs/CP-3648-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1539" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3648-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-3648-3.jpg" srcset="assets/cats/thumbs/CP-3648-3-480.webp 480w, assets/cats/thumbs/CP-3648-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1539" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">4 kittens</h2>
         
@@ -343,7 +349,7 @@
       </div>
     </article>
     <article class="cat" id="CP-62FF">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-62FF-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-62FF-1.jpg" alt="1 kitten (&quot;Ginger&quot;), looking for a home in Pune" width="1035" height="1385" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-62FF-2.jpg" alt="" width="1005" height="1345" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-62FF-3.jpg" alt="" width="809" height="1078" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-62FF-4.jpg" alt="" width="1196" height="1600" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-62FF-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-62FF-1.jpg" srcset="assets/cats/thumbs/CP-62FF-1-480.webp 480w, assets/cats/thumbs/CP-62FF-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (&quot;Ginger&quot;), looking for a home in Pune" width="1035" height="1385" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-62FF-2.jpg" srcset="assets/cats/thumbs/CP-62FF-2-480.webp 480w, assets/cats/thumbs/CP-62FF-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1005" height="1345" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-62FF-3.jpg" srcset="assets/cats/thumbs/CP-62FF-3-480.webp 480w, assets/cats/thumbs/CP-62FF-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="809" height="1078" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-62FF-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-62FF-4.jpg" srcset="assets/cats/thumbs/CP-62FF-4-480.webp 480w, assets/cats/thumbs/CP-62FF-4-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1196" height="1600" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (&quot;Ginger&quot;)</h2>
         
@@ -354,7 +360,7 @@
       </div>
     </article>
     <article class="cat" id="CP-85B9">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-85B9-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-85B9-1.jpg" alt="4 kittens, looking for a home in Pune" width="1080" height="1439" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-85B9-2.jpg" alt="" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-85B9-3.jpg" alt="" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-85B9-4.jpg" alt="" width="1080" height="1435" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-85B9-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-85B9-1.jpg" srcset="assets/cats/thumbs/CP-85B9-1-480.webp 480w, assets/cats/thumbs/CP-85B9-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="4 kittens, looking for a home in Pune" width="1080" height="1439" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-85B9-2.jpg" srcset="assets/cats/thumbs/CP-85B9-2-480.webp 480w, assets/cats/thumbs/CP-85B9-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-85B9-3.jpg" srcset="assets/cats/thumbs/CP-85B9-3-480.webp 480w, assets/cats/thumbs/CP-85B9-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-85B9-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-85B9-4.jpg" srcset="assets/cats/thumbs/CP-85B9-4-480.webp 480w, assets/cats/thumbs/CP-85B9-4-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1435" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
       <div class="cat-body">
         <h2 class="cat-title">4 kittens</h2>
         
@@ -369,7 +375,7 @@
       <ul class="gone-row"><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-2468-1.jpg" srcset="assets/cats/thumbs/CP-2468-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">1 kitten</span></li><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-5118-1.jpg" srcset="assets/cats/thumbs/CP-5118-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">2 kittens</span></li><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-2E73-1.jpg" srcset="assets/cats/thumbs/CP-2E73-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">Two kittens</span></li><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-0A20-1.jpg" srcset="assets/cats/thumbs/CP-0A20-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">Princess</span></li><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-53BD-1.jpg" srcset="assets/cats/thumbs/CP-53BD-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">1 kitten</span></li><li class="gone-tile"><span class="gone-pic"><img src="assets/cats/CP-A45B-1.jpg" srcset="assets/cats/thumbs/CP-A45B-1.webp 260w" sizes="132px" alt="" width="260" height="260" loading="lazy"><span class="gone-band">Adopted</span></span><span class="gone-name">1 cat</span></li><li class="gone-tile gone-tile--all"><a href="#adopted"><b>63</b> have gone home. See them all</a></li></ul>
     </aside>
     <article class="cat" id="CP-59FE">
-      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-59FE-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-59FE-1.jpg" alt="3 kittens, looking for a home in Pune" width="960" height="1280" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-59FE-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-59FE-2.jpg" alt="" width="960" height="1280" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-59FE-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-59FE-1.jpg" srcset="assets/cats/thumbs/CP-59FE-1-480.webp 480w, assets/cats/thumbs/CP-59FE-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="3 kittens, looking for a home in Pune" width="960" height="1280" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-59FE-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-59FE-2.jpg" srcset="assets/cats/thumbs/CP-59FE-2-480.webp 480w, assets/cats/thumbs/CP-59FE-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="960" height="1280" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
       <div class="cat-body">
         <h2 class="cat-title">3 kittens</h2>
         
@@ -380,7 +386,7 @@
       </div>
     </article>
     <article class="cat" id="CP-BB0A">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-BB0A-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-BB0A-1.jpg" alt="1 kitten (&quot;Baldie&quot;), looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB0A-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-BB0A-2.jpg" alt="" width="1080" height="810" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB0A-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-BB0A-3.jpg" alt="" width="1080" height="810" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-BB0A-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-BB0A-1.jpg" srcset="assets/cats/thumbs/CP-BB0A-1-480.webp 480w, assets/cats/thumbs/CP-BB0A-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (&quot;Baldie&quot;), looking for a home in Pune" width="1080" height="1440" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB0A-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-BB0A-2.jpg" srcset="assets/cats/thumbs/CP-BB0A-2-480.webp 800w, assets/cats/thumbs/CP-BB0A-2-720.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1080" height="810" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB0A-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-BB0A-3.jpg" srcset="assets/cats/thumbs/CP-BB0A-3-480.webp 800w, assets/cats/thumbs/CP-BB0A-3-720.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1080" height="810" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (&quot;Baldie&quot;)</h2>
         
@@ -391,7 +397,7 @@
       </div>
     </article>
     <article class="cat" id="CP-C4E5">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-C4E5-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-C4E5-1.jpg" alt="1 kitten (&quot;Snowy&quot;), looking for a home in Pune" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-C4E5-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-C4E5-2.jpg" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-C4E5-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-C4E5-3.jpg" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-C4E5-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-C4E5-1.jpg" srcset="assets/cats/thumbs/CP-C4E5-1-480.webp 480w, assets/cats/thumbs/CP-C4E5-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (&quot;Snowy&quot;), looking for a home in Pune" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-C4E5-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-C4E5-2.jpg" srcset="assets/cats/thumbs/CP-C4E5-2-480.webp 480w, assets/cats/thumbs/CP-C4E5-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-C4E5-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-C4E5-3.jpg" srcset="assets/cats/thumbs/CP-C4E5-3-480.webp 480w, assets/cats/thumbs/CP-C4E5-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (&quot;Snowy&quot;)</h2>
         
@@ -402,7 +408,7 @@
       </div>
     </article>
     <article class="cat" id="CP-7377">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-7377-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-7377-1.jpg" alt="2 kittens (brothers), looking for a home in Pune" width="1180" height="1572" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-7377-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-7377-2.jpg" alt="" width="1180" height="1572" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-7377-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-7377-3.jpg" alt="" width="1180" height="1572" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-7377-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-7377-1.jpg" srcset="assets/cats/thumbs/CP-7377-1-480.webp 480w, assets/cats/thumbs/CP-7377-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="2 kittens (brothers), looking for a home in Pune" width="1180" height="1572" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-7377-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-7377-2.jpg" srcset="assets/cats/thumbs/CP-7377-2-480.webp 480w, assets/cats/thumbs/CP-7377-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1180" height="1572" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-7377-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-7377-3.jpg" srcset="assets/cats/thumbs/CP-7377-3-480.webp 480w, assets/cats/thumbs/CP-7377-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1180" height="1572" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">2 kittens (brothers)</h2>
         
@@ -413,7 +419,7 @@
       </div>
     </article>
     <article class="cat" id="CP-8692">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-8692-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-8692-1.jpg" alt="2 kittens (sisters), looking for a home in Pune" width="1242" height="2208" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-8692-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-8692-2.jpg" alt="" width="1204" height="2142" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-8692-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-8692-3.jpg" alt="" width="1204" height="2142" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-8692-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-8692-1.jpg" srcset="assets/cats/thumbs/CP-8692-1-480.webp 480w, assets/cats/thumbs/CP-8692-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="2 kittens (sisters), looking for a home in Pune" width="1242" height="2208" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-8692-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-8692-2.jpg" srcset="assets/cats/thumbs/CP-8692-2-480.webp 480w, assets/cats/thumbs/CP-8692-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1204" height="2142" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-8692-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-8692-3.jpg" srcset="assets/cats/thumbs/CP-8692-3-480.webp 480w, assets/cats/thumbs/CP-8692-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1204" height="2142" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">2 kittens (sisters)</h2>
         
@@ -424,7 +430,7 @@
       </div>
     </article>
     <article class="cat" id="CP-438F">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-438F-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-438F-1.jpg" alt="1 kitten, looking for a home in Pune" width="1206" height="1608" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-438F-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-438F-2.jpg" alt="" width="1206" height="2100" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-438F-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-438F-3.jpg" alt="" width="1206" height="1966" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-438F-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-438F-1.jpg" srcset="assets/cats/thumbs/CP-438F-1-480.webp 480w, assets/cats/thumbs/CP-438F-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten, looking for a home in Pune" width="1206" height="1608" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-438F-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-438F-2.jpg" srcset="assets/cats/thumbs/CP-438F-2-480.webp 480w, assets/cats/thumbs/CP-438F-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1206" height="2100" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-438F-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-438F-3.jpg" srcset="assets/cats/thumbs/CP-438F-3-480.webp 480w, assets/cats/thumbs/CP-438F-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1206" height="1966" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten</h2>
         
@@ -435,7 +441,7 @@
       </div>
     </article>
     <article class="cat" id="CP-50C5">
-      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-50C5-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-50C5-1.jpg" alt="1 cat (&quot;Manu&quot;), looking for a home in Pune" width="1080" height="1920" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-50C5-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-50C5-2.jpg" alt="" width="1080" height="1920" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-50C5-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-50C5-1.jpg" srcset="assets/cats/thumbs/CP-50C5-1-480.webp 480w, assets/cats/thumbs/CP-50C5-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 cat (&quot;Manu&quot;), looking for a home in Pune" width="1080" height="1920" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-50C5-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-50C5-2.jpg" srcset="assets/cats/thumbs/CP-50C5-2-480.webp 480w, assets/cats/thumbs/CP-50C5-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1920" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (&quot;Manu&quot;)</h2>
         
@@ -446,7 +452,7 @@
       </div>
     </article>
     <article class="cat" id="CP-894B">
-      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-894B-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-894B-1.jpg" alt="1 cat (orange boy), looking for a home in Pune" width="720" height="405" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-894B-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-894B-2.jpg" alt="" width="720" height="540" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-894B-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-894B-1.jpg" srcset="assets/cats/thumbs/CP-894B-1-480.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 1.956), 453px" alt="1 cat (orange boy), looking for a home in Pune" width="720" height="405" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-894B-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-894B-2.jpg" srcset="assets/cats/thumbs/CP-894B-2-480.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="720" height="540" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (orange boy)</h2>
         
@@ -457,7 +463,7 @@
       </div>
     </article>
     <article class="cat" id="CP-DFD9">
-      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-DFD9-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-DFD9-1.jpg" alt="1 kitten (&quot;Carbon&quot;), looking for a home in Pune" width="1080" height="1920" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-DFD9-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-DFD9-2.jpg" alt="" width="1080" height="1440" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--2"><a class="cat-ph" href="assets/cats/CP-DFD9-1.jpg" aria-label="Photo 1 of 2, open it larger"><img src="assets/cats/CP-DFD9-1.jpg" srcset="assets/cats/thumbs/CP-DFD9-1-480.webp 480w, assets/cats/thumbs/CP-DFD9-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (&quot;Carbon&quot;), looking for a home in Pune" width="1080" height="1920" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-DFD9-2.jpg" aria-label="Photo 2 of 2, open it larger"><img src="assets/cats/CP-DFD9-2.jpg" srcset="assets/cats/thumbs/CP-DFD9-2-480.webp 480w, assets/cats/thumbs/CP-DFD9-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1080" height="1440" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 2</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (&quot;Carbon&quot;)</h2>
         
@@ -468,7 +474,7 @@
       </div>
     </article>
     <article class="cat" id="CP-66CD">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-66CD-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-66CD-1.jpg" alt="1 cat (&quot;Aaru&quot;, orange girl), looking for a home in Pune" width="1320" height="1760" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-66CD-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-66CD-2.jpg" alt="" width="1280" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-66CD-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-66CD-3.jpg" alt="" width="1281" height="960" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-66CD-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-66CD-1.jpg" srcset="assets/cats/thumbs/CP-66CD-1-480.webp 480w, assets/cats/thumbs/CP-66CD-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 cat (&quot;Aaru&quot;, orange girl), looking for a home in Pune" width="1320" height="1760" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-66CD-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-66CD-2.jpg" srcset="assets/cats/thumbs/CP-66CD-2-480.webp 800w, assets/cats/thumbs/CP-66CD-2-720.webp 1200w" sizes="(max-width:560px) calc((100vw - 32px) * 1.467), 227px" alt="" width="1280" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-66CD-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-66CD-3.jpg" srcset="assets/cats/thumbs/CP-66CD-3-480.webp 801w, assets/cats/thumbs/CP-66CD-3-720.webp 1201w" sizes="(max-width:560px) calc((100vw - 32px) * 1.468), 227px" alt="" width="1281" height="960" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (&quot;Aaru&quot;, orange girl)</h2>
         
@@ -479,7 +485,7 @@
       </div>
     </article>
     <article class="cat" id="CP-110B">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-110B-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-110B-1.jpg" alt="1 kitten, looking for a home in Pune" width="865" height="658" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-110B-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-110B-2.jpg" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-110B-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-110B-3.jpg" alt="" width="1152" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-110B-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-110B-1.jpg" srcset="assets/cats/thumbs/CP-110B-1-480.webp 789w, assets/cats/thumbs/CP-110B-1-720.webp 865w" sizes="(max-width:560px) calc((100vw - 32px) * 1.446), 340px" alt="1 kitten, looking for a home in Pune" width="865" height="658" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-110B-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-110B-2.jpg" srcset="assets/cats/thumbs/CP-110B-2-480.webp 480w, assets/cats/thumbs/CP-110B-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-110B-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-110B-3.jpg" srcset="assets/cats/thumbs/CP-110B-3-480.webp 480w, assets/cats/thumbs/CP-110B-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1152" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten</h2>
         
@@ -490,7 +496,7 @@
       </div>
     </article>
     <article class="cat" id="CP-BB91">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-BB91-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-BB91-1.jpg" alt="5 kittens, looking for a home in Pune" width="1281" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB91-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-BB91-2.jpg" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB91-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-BB91-3.jpg" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-BB91-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-BB91-1.jpg" srcset="assets/cats/thumbs/CP-BB91-1-480.webp 801w, assets/cats/thumbs/CP-BB91-1-720.webp 1201w" sizes="(max-width:560px) calc((100vw - 32px) * 1.468), 340px" alt="5 kittens, looking for a home in Pune" width="1281" height="960" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB91-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-BB91-2.jpg" srcset="assets/cats/thumbs/CP-BB91-2-480.webp 480w, assets/cats/thumbs/CP-BB91-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-BB91-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-BB91-3.jpg" srcset="assets/cats/thumbs/CP-BB91-3-480.webp 480w, assets/cats/thumbs/CP-BB91-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1536" height="2048" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">5 kittens</h2>
         
@@ -501,7 +507,7 @@
       </div>
     </article>
     <article class="cat" id="CP-5E21">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-5E21-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-5E21-1.jpg" alt="5 kittens (&quot;Sree&quot;, &quot;Harshu&quot;, &quot;Takili&quot;, &quot;Shanu&quot; and &quot;Jacky&quot;), looking for a home in Pune" width="1080" height="486" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-5E21-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-5E21-2.jpg" alt="" width="1080" height="486" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-5E21-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-5E21-3.jpg" alt="" width="1080" height="486" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-5E21-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-5E21-1.jpg" srcset="assets/cats/thumbs/CP-5E21-1-480.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 2.444), 567px" alt="5 kittens (&quot;Sree&quot;, &quot;Harshu&quot;, &quot;Takili&quot;, &quot;Shanu&quot; and &quot;Jacky&quot;), looking for a home in Pune" width="1080" height="486" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-5E21-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-5E21-2.jpg" srcset="assets/cats/thumbs/CP-5E21-2-480.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 2.444), 378px" alt="" width="1080" height="486" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-5E21-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-5E21-3.jpg" srcset="assets/cats/thumbs/CP-5E21-3-480.webp 1080w" sizes="(max-width:560px) calc((100vw - 32px) * 2.444), 378px" alt="" width="1080" height="486" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">5 kittens (&quot;Sree&quot;, &quot;Harshu&quot;, &quot;Takili&quot;, &quot;Shanu&quot; and &quot;Jacky&quot;)</h2>
         
@@ -512,7 +518,7 @@
       </div>
     </article>
     <article class="cat" id="CP-3381">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-3381-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-3381-1.jpg" alt="1 kitten (grey), looking for a home in Pune" width="356" height="634" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3381-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-3381-2.jpg" alt="" width="1170" height="1560" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3381-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-3381-3.jpg" alt="" width="1170" height="1560" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-3381-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-3381-1.jpg" srcset="assets/cats/thumbs/CP-3381-1-480.webp 356w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (grey), looking for a home in Pune" width="356" height="634" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3381-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-3381-2.jpg" srcset="assets/cats/thumbs/CP-3381-2-480.webp 480w, assets/cats/thumbs/CP-3381-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1170" height="1560" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-3381-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-3381-3.jpg" srcset="assets/cats/thumbs/CP-3381-3-480.webp 480w, assets/cats/thumbs/CP-3381-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="1170" height="1560" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (grey)</h2>
         
@@ -523,7 +529,7 @@
       </div>
     </article>
     <article class="cat" id="CP-51A2">
-      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-51A2-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-51A2-1.jpg" alt="1 cat (white with black patches), Sushmita&#x27;s, looking for a home in Pune" width="960" height="1280" loading="lazy"></a></div></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-51A2-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-51A2-1.jpg" srcset="assets/cats/thumbs/CP-51A2-1-480.webp 480w, assets/cats/thumbs/CP-51A2-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 1), 340px" alt="1 cat (white with black patches), Sushmita&#x27;s, looking for a home in Pune" width="960" height="1280" loading="lazy"></a></div></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (white with black patches), Sushmita&#x27;s</h2>
         
@@ -534,7 +540,7 @@
       </div>
     </article>
     <article class="cat" id="CP-884E">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-884E-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-884E-1.jpg" alt="1 kitten (ginger and white boy), looking for a home in Pune" width="843" height="1143" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-884E-2.jpg" alt="" width="843" height="1284" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-884E-3.jpg" alt="" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-884E-4.jpg" alt="" width="843" height="1181" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-884E-1.jpg" aria-label="Photo 1 of 4, open it larger"><img src="assets/cats/CP-884E-1.jpg" srcset="assets/cats/thumbs/CP-884E-1-480.webp 480w, assets/cats/thumbs/CP-884E-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 kitten (ginger and white boy), looking for a home in Pune" width="843" height="1143" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-2.jpg" aria-label="Photo 2 of 4, open it larger"><img src="assets/cats/CP-884E-2.jpg" srcset="assets/cats/thumbs/CP-884E-2-480.webp 480w, assets/cats/thumbs/CP-884E-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="843" height="1284" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-3.jpg" aria-label="Photo 3 of 4, open it larger"><img src="assets/cats/CP-884E-3.jpg" srcset="assets/cats/thumbs/CP-884E-3-480.webp 480w, assets/cats/thumbs/CP-884E-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-884E-4.jpg" aria-label="Photo 4 of 4, open it larger"><img src="assets/cats/CP-884E-4.jpg" srcset="assets/cats/thumbs/CP-884E-4-480.webp 480w, assets/cats/thumbs/CP-884E-4-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="843" height="1181" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 4</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (ginger and white boy)</h2>
         
@@ -545,7 +551,7 @@
       </div>
     </article>
     <article class="cat" id="CP-1676">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-1676-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-1676-1.jpg" alt="4 kittens, looking for a home in Pune" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1676-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-1676-2.jpg" alt="" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1676-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-1676-3.jpg" alt="" width="843" height="1124" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-1676-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-1676-1.jpg" srcset="assets/cats/thumbs/CP-1676-1-480.webp 480w, assets/cats/thumbs/CP-1676-1-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="4 kittens, looking for a home in Pune" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1676-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-1676-2.jpg" srcset="assets/cats/thumbs/CP-1676-2-480.webp 480w, assets/cats/thumbs/CP-1676-2-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="843" height="1124" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-1676-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-1676-3.jpg" srcset="assets/cats/thumbs/CP-1676-3-480.webp 480w, assets/cats/thumbs/CP-1676-3-720.webp 720w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="843" height="1124" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">4 kittens</h2>
         
@@ -556,7 +562,7 @@
       </div>
     </article>
     <article class="cat" id="CP-6FA4">
-      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-6FA4-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-6FA4-1.jpg" alt="1 cat (male, grey tabby with a white chest), looking for a home in Pune" width="499" height="1080" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-6FA4-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-6FA4-2.jpg" alt="" width="499" height="1080" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-6FA4-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-6FA4-3.jpg" alt="" width="499" height="1080" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--3"><a class="cat-ph" href="assets/cats/CP-6FA4-1.jpg" aria-label="Photo 1 of 3, open it larger"><img src="assets/cats/CP-6FA4-1.jpg" srcset="assets/cats/thumbs/CP-6FA4-1-480.webp 480w, assets/cats/thumbs/CP-6FA4-1-720.webp 499w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 340px" alt="1 cat (male, grey tabby with a white chest), looking for a home in Pune" width="499" height="1080" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-6FA4-2.jpg" aria-label="Photo 2 of 3, open it larger"><img src="assets/cats/CP-6FA4-2.jpg" srcset="assets/cats/thumbs/CP-6FA4-2-480.webp 480w, assets/cats/thumbs/CP-6FA4-2-720.webp 499w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="499" height="1080" loading="lazy"></a><a class="cat-ph" href="assets/cats/CP-6FA4-3.jpg" aria-label="Photo 3 of 3, open it larger"><img src="assets/cats/CP-6FA4-3.jpg" srcset="assets/cats/thumbs/CP-6FA4-3-480.webp 480w, assets/cats/thumbs/CP-6FA4-3-720.webp 499w" sizes="(max-width:560px) calc((100vw - 32px) * 0.88), 170px" alt="" width="499" height="1080" loading="lazy"></a></div><span class="cat-more" aria-hidden="true">1 / 3</span></div>
       <div class="cat-body">
         <h2 class="cat-title">1 cat (male, grey tabby with a white chest)</h2>
         
@@ -567,7 +573,7 @@
       </div>
     </article>
     <article class="cat" id="CP-766F">
-      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-766F-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-766F-1.jpg" alt="1 kitten (calico girl), looking for a home in Pune" width="843" height="843" loading="lazy"></a></div></div>
+      <div class="cat-pic"><div class="cat-gal cat-gal--1"><a class="cat-ph" href="assets/cats/CP-766F-1.jpg" aria-label="Photo 1 of 1, open it larger"><img src="assets/cats/CP-766F-1.jpg" srcset="assets/cats/thumbs/CP-766F-1-480.webp 600w, assets/cats/thumbs/CP-766F-1-720.webp 843w" sizes="(max-width:560px) calc((100vw - 32px) * 1.25), 340px" alt="1 kitten (calico girl), looking for a home in Pune" width="843" height="843" loading="lazy"></a></div></div>
       <div class="cat-body">
         <h2 class="cat-title">1 kitten (calico girl)</h2>
         
@@ -674,6 +680,18 @@
     if (said) said.textContent = "The rescuer said " + said.textContent.replace(/^~\s*/, "about ");
   });
 
+  // Let the other photos load: after the first cat's photo, at the first scroll, or for a link to one cat.
+  var grid = document.querySelector(".cat-grid"), lead = grid && grid.querySelector('img[fetchpriority="high"]');
+  if (grid) {
+    var release = function () { grid.classList.add("go"); };
+    if (!lead || lead.complete || location.hash) release();
+    else {
+      lead.addEventListener("load", release); lead.addEventListener("error", release);
+      window.addEventListener("scroll", release, { once: true, passive: true });
+      setTimeout(release, 8000);
+    }
+  }
+
   // "2 / 3" on a card's photos as they are swiped.
   document.querySelectorAll(".cat-gal").forEach(function (gal) {
     var tag = gal.parentNode.querySelector(".cat-more");
@@ -706,21 +724,27 @@
       var a = ev.target.closest ? ev.target.closest(".cat-ph") : null;
       if (!a) return;
       ev.preventDefault();
-      var at = 0;
+      var at = 0, rest = [];
       strip.textContent = "";
       a.parentNode.querySelectorAll(".cat-ph").forEach(function (p, i) {
         var im = p.querySelector("img"), big = new Image();
-        big.src = im.currentSrc || im.src;
+        // The link is the full photo. The card's small copy shows while it loads.
+        big.style.background = 'url("' + (im.currentSrc || im.src) + '") center / contain no-repeat';
         big.alt = im.alt || "Photo " + (i + 1);
         big.draggable = false;
         strip.appendChild(big);
-        if (p === a) at = i;
+        if (p === a) { at = i; big.src = p.href; } else rest.push([big, p.href]);
       });
+      // The other photos wait for the tapped one, so a slow phone gets that one first.
+      var more = function () { rest.forEach(function (r) { r[0].src = r[1]; }); rest = []; };
+      strip.children[at].onload = strip.children[at].onerror = more;
+      if (strip.children[at].complete) more();
       // the card's title, and its tel: link where it has one
       var card = a.closest(".cat"), call = card.querySelector('a.cat-call[href^="tel:"]'), foot = lb.querySelector(".lb-call");
       lb.querySelector(".lb-title").textContent = card.querySelector(".cat-title").firstChild.textContent;
       foot.innerHTML = call ? call.querySelector(".cat-num").innerHTML : "";
       if (call) foot.href = call.href; else foot.removeAttribute("href");
+      lb.setAttribute("data-cat", card.id);
       lb.showModal();
       strip.scrollLeft = at * strip.clientWidth;
       upd();
@@ -734,6 +758,14 @@
       if (ev.key === "ArrowRight") go(1);
     });
   }
+
+  // Count that somebody tried this cat's rescuer (call, WhatsApp or Instagram), by the card's code.
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".cat-contact a, .lb-call[href]") : null, gc = window.goatcounter;
+    if (!b || !gc || !gc.count) return;
+    var card = b.closest(".cat") || document.getElementById(b.closest(".lb").getAttribute("data-cat"));
+    if (card) gc.count({ event: true, path: "board-cat/" + card.id, title: "Board cat: " + card.querySelector(".cat-title").firstChild.textContent });
+  });
 
   // Share: the system share sheet where there is one, else copy the link. The link is the
   // canonical address plus the card's id.
