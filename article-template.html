@@ -15,7 +15,9 @@
         (learn.html) or anything distress-adjacent.
      4. make its share picture, assets/share/[FILENAME].jpg (1200x630; made by a script kept outside this repo)
      5. [UPDATED] is the page's sitemap lastmod, the same date in the byline and the markup. Change all three
-        together, and only when the content changes. -->
+        together, and only when the content changes.
+     6. [SHORT TITLE] is in the path at the top and in the BreadcrumbList markup; the two match
+     7. photos get their small copies and srcset from a script kept outside this repo (README.md) -->
 <meta name="robots" content="noindex">
 <title>[ARTICLE TITLE] — catadoption_pune</title>
 <meta name="description" content="[ONE-SENTENCE DESCRIPTION — answer the question in sentence one]">
@@ -43,6 +45,17 @@
   "publisher": {"@type": "Organization", "name": "catadoption_pune",
                 "logo": {"@type": "ImageObject", "url": "https://catadoption.in/assets/medallion.jpg"}},
   "mainEntityOfPage": "https://catadoption.in/[FILENAME].html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://catadoption.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Cat care", "item": "https://catadoption.in/learn.html"},
+    {"@type": "ListItem", "position": 3, "name": "[SHORT TITLE]"}
+  ]
 }
 </script>
 </head>

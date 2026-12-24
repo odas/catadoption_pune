@@ -31,6 +31,17 @@
   "mainEntityOfPage": "https://catadoption.in/cat-scratching-pune-flat.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://catadoption.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Cat care", "item": "https://catadoption.in/learn.html"},
+    {"@type": "ListItem", "position": 3, "name": "Scratching"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -391,7 +402,7 @@ scratcherApp.SCRATCHER={
       ${wished.id==='ropemat'?'':contactShadow(wished,315,ground)}${item(wished,315,wished.id==='ropemat'?176:ground,selectedId===wished.id,extra)}
       <ellipse cx="277" cy="285.4" rx="20" ry="1" fill="#263d35" opacity=".27"/>
       ${cat('growlithe',255,ground)}
-      <g id="bed-measurement" aria-label="Mattress reference 152 centimetres wide and 198 centimetres long">
+      <g id="bed-measurement" role="img" aria-label="Mattress reference 152 centimetres wide and 198 centimetres long">
         <path d="M90 272V277M238.68 282.81V287.81M90 274.5L238.68 285.31" fill="none" stroke="#fffced" stroke-width=".65"/>
       </g></svg>`;
   };
@@ -467,7 +478,7 @@ scratcherApp.SCRATCHER={
     $('dimensions').innerHTML = (p.dimensions || [['Width',p.width],['Depth',p.depth===0?'Flat':p.depth??'—'],['Height',p.height]]).map(([axis,value])=>`<div><dt>${axis}</dt><dd>${value}${typeof value==='number'?' <small>cm</small>':''}</dd></div>`).join('');
     root.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.product === selectedId)));
     root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === view)));
-    $('amazon-button').setAttribute('aria-label','See ' + p.shortName + ' on Amazon');
+    $('amazon-button').setAttribute('aria-label','See on Amazon: ' + p.shortName);
   }
   root.addEventListener('click', event => {
     const productButton = event.target.closest('[data-product]');
@@ -501,11 +512,11 @@ scratcherApp.SCRATCHER={
 
 
 <aside class="house-door" style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:28px 0;padding:16px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)">
-  <a href="cats-house.html" aria-label="Explore the cats’ house and compare scratcher sizes"><img src="assets/share/cats-house.jpg" width="1200" height="630" loading="lazy" alt="Growlithe beside the café-shaped cardboard scratcher in the illustrated cats’ house"></a>
+  <a href="cats-house.html" aria-label="Explore the cats’ house and compare scratcher sizes"><img src="assets/share/cats-house.jpg" srcset="assets/webp/share-cats-house-640.webp 640w, assets/webp/share-cats-house-1000.webp 1000w, assets/webp/share-cats-house-1200.webp 1200w" sizes="(max-width:720px) calc(100vw - 43px), 672px" width="1200" height="630" loading="lazy" alt="Growlithe beside the café-shaped cardboard scratcher in the illustrated cats’ house"></a>
   <div><h2 style="font-size:1.4rem;margin:0 0 8px">Come into the cats’ house</h2><p style="margin:0 0 8px">A tiny café, a little sofa, the scratchers we already use and a few on my wishlist. See their approximate sizes beside Eevee and Growlithe, compare two side by side, and follow one to Amazon.</p><a href="cats-house.html" style="font-weight:600">Explore the house and compare sizes ↗</a></div>
 </aside>
 
-  <figure><img src="assets/scratching/01-kittens-flat-scratcher.jpg" width="1200" height="900" alt="An orange and white kitten on a flat cardboard scratcher on a bed, with a grey and white kitten beside it poking at a toilet roll and a feather toy" loading="lazy"><figcaption>Two of mine in January 2024, on a flat cardboard scratcher. We've kept buying the same kind ever since.</figcaption></figure>
+  <figure><img src="assets/scratching/01-kittens-flat-scratcher.jpg" srcset="assets/webp/scratching-01-kittens-flat-scratcher-640.webp 640w, assets/webp/scratching-01-kittens-flat-scratcher-1000.webp 1000w, assets/webp/scratching-01-kittens-flat-scratcher-1200.webp 1200w" sizes="(max-width:720px) calc(100vw - 43px), 672px" width="1200" height="900" alt="An orange and white kitten on a flat cardboard scratcher on a bed, with a grey and white kitten beside it poking at a toilet roll and a feather toy" loading="lazy"><figcaption>Two of mine in January 2024, on a flat cardboard scratcher. We've kept buying the same kind ever since.</figcaption></figure>
   <h2>Why cats need to scratch</h2>
   <p>Scratching looks like damage to us. For a cat, it does three jobs.</p>
   <ul>
@@ -517,11 +528,11 @@ scratcherApp.SCRATCHER={
   <h2>The scratchers that have worked for me</h2>
   <p>Most of what mine use is a pack of 8 flat cardboard scratchers. They love the box as much as the scratchers, and each scratcher comes with a small packet of catnip.</p>
   <p>Mine are <a href="https://www.amazon.in/dp/B0CM3D93ZR?tag=catadoption0b-21" data-goatcounter-click="aff/cat-scratching-pune-flat/amazon-scratcher-8-pack" target="_blank" rel="sponsored nofollow noopener">these cardboard scratchers, eight in a pack</a>.</p>
-  <figure><img src="assets/scratching/02-new-scratchers-in-box.jpg" width="1054" height="1400" alt="An open carton of new flat cardboard scratchers, with my cats around it and one reaching in" loading="lazy"><figcaption>The new pack arrives, and the inspectors arrive with it.</figcaption></figure>
-  <figure><img src="assets/scratching/04-growlithe-flat-scratcher.jpg" width="1021" height="1400" alt="A white cat with black and grey patches crouched on a flat cardboard scratcher, front legs stretched out and claws on the cardboard" loading="lazy"><figcaption>Growlithe on one from the new pack. It's a week old and already this well used.</figcaption></figure>
+  <figure><img src="assets/scratching/02-new-scratchers-in-box.jpg" srcset="assets/webp/scratching-02-new-scratchers-in-box-640.webp 640w, assets/webp/scratching-02-new-scratchers-in-box-1054.webp 1054w" sizes="(max-width:720px) calc(100vw - 43px), 672px" width="1054" height="1400" alt="An open carton of new flat cardboard scratchers, with my cats around it and one reaching in" loading="lazy"><figcaption>The new pack arrives, and the inspectors arrive with it.</figcaption></figure>
+  <figure><img src="assets/scratching/04-growlithe-flat-scratcher.jpg" srcset="assets/webp/scratching-04-growlithe-flat-scratcher-640.webp 640w, assets/webp/scratching-04-growlithe-flat-scratcher-1021.webp 1021w" sizes="(max-width:720px) calc(100vw - 43px), 672px" width="1021" height="1400" alt="A white cat with black and grey patches crouched on a flat cardboard scratcher, front legs stretched out and claws on the cardboard" loading="lazy"><figcaption>Growlithe on one from the new pack. It's a week old and already this well used.</figcaption></figure>
   <p>Cats also want to scratch standing up, at full stretch. A post should be as tall as your cat stretched up on its back legs, and heavy enough not to wobble, because cats ignore a post that moves. On our cat tree, the columns wrapped in sisal rope do this job.</p>
   <p>If floor space is short, a scratcher fixed upright saves it. Mine is <a href="https://www.amazon.in/dp/B09HPTR46Q?tag=catadoption0b-21" data-goatcounter-click="aff/cat-scratching-pune-flat/amazon-sisal-wall-scratcher" target="_blank" rel="sponsored nofollow noopener">a sisal pad stuck to the side of a built-in wooden cupboard</a>. I put it up in March 2024 and it's still going strong. I added extra double-sided tape, but it didn't need it. I have a second stick-on scratcher elsewhere in the house. Cats choose their own favourites, too. Pikachu has claimed this pad and goes to it on his own. Eevee doesn't mind it, and the other two rarely bother.</p>
-  <figure><img src="assets/scratching/03-wall-sisal-full-stretch.jpg" width="787" height="1400" alt="An orange and white cat standing on its back legs at full stretch, front paws high on a sisal pad stuck to a cupboard" loading="lazy"><figcaption>Eevee at full stretch on the sisal pad. I put his favourite catnip bag at the top to get this shot.</figcaption></figure>
+  <figure><img src="assets/scratching/03-wall-sisal-full-stretch.jpg" srcset="assets/webp/scratching-03-wall-sisal-full-stretch-640.webp 640w, assets/webp/scratching-03-wall-sisal-full-stretch-787.webp 787w" sizes="(max-width:720px) calc(100vw - 43px), 672px" width="787" height="1400" alt="An orange and white cat standing on its back legs at full stretch, front paws high on a sisal pad stuck to a cupboard" loading="lazy"><figcaption>Eevee at full stretch on the sisal pad. I put his favourite catnip bag at the top to get this shot.</figcaption></figure>
   <p>I keep one wherever my cats spend their time. Guides for homes with several cats suggest one per cat plus one extra, in different spots, much like the rule for litter boxes. Mine are brothers and share without any fuss. Flat cardboard and sisal are both good bets. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9559527/" target="_blank" rel="noopener">survey of 2,465 cat owners in the US and Canada</a>, homes with sisal rope, flat scratchers and extra scratchers reported less scratching on their furniture.</p>
   <p><strong>A scratcher has a long life.</strong> A shredded one looks a mess to us, but cats often prefer it, and a used one smells familiar. Mine seem to love the hollow they've dug into it, with their own fur and smell in it. What's ugly to us can be a cat's comfort. Things get damp, dusty and dirty fast in our climate, though, so for hygiene I throw mine out after five or six months. Before that, the old ones go to the catio (my balcony, closed in with windows and mosquito screens), where they're the base of the wall perches. There they give paws a better grip than bare wood or metal when the cats jump from perch to perch. One that smells, has got damp or has food, a hairball or sick on it goes sooner.</p>
   <h2>Where to put them</h2>

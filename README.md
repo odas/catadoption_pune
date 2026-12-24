@@ -31,7 +31,14 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   indoors, a square crop. Not on Adopt, where people decide, and nothing that shows the view from a window.
 - **Every photo carries its real `width` and `height`**, so the page keeps the space while the photo loads
   and the text doesn't jump. A photo on the first phone screen loads straight away (no `loading="lazy"`);
-  photos further down wait for the scroll. The home page's kitten photo also carries `fetchpriority="high"`.
+  photos further down wait for the scroll. The home page's kitten photo also carries `fetchpriority="high"`, and so does
+  a guide's top photo when the guide opens with one.
+- **A photo in a guide, on Cat care or in the shop has small WebP copies** (`assets/webp/`, 2026-12-25), named in the tag's
+  `srcset`, so a phone downloads a picture its own size. The JPEG stays as `src` for old browsers. A script kept outside this
+  repo makes the copies and writes the tags; run it after adding or replacing a photo, or the old copy keeps showing.
+- **The path at the top of a page ("Home › Cat care › Litter") is repeated for Google as `BreadcrumbList` markup** in the
+  page's head (2026-12-25). Change the two together. The home page and the board don't carry it.
+- **`404.html` has `<base href="/">`** because GitHub shows it at whatever address was missing, `/a/b/c` included.
 - **No page promises how long an adoption takes.** It can be a week, a month, or no calls at all, so the pages say
   there's no telling, and that kittens of 1½ to 3 months have the best chance. Don't add "about a month" back to be
   helpful: a rescuer plans around a number. The warning stays: someone who needs the cat gone by a date is told this

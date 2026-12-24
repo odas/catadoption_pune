@@ -47,7 +47,7 @@
     $('product-note').textContent = p.id==='pad' ? 'One pad shown. The link is for a pack of eight.' : p.id==='lboard' ? 'Upright board with a 42 cm floor section. I haven’t tried this one.' : p.note;
     $('amazon-button').href = 'https://www.amazon.in/dp/' + p.asin + '?tag=catadoption0b-21';
     $('amazon-button').dataset.goatcounterClick = 'aff/cats-house/' + clicks[p.id];
-    $('amazon-button').setAttribute('aria-label','Buy ' + p.productTitle + ' on Amazon, opens a new tab');
+    $('amazon-button').setAttribute('aria-label','Buy on Amazon: ' + p.productTitle + ', opens a new tab');
     $('watch-product').hidden = !p.realFootage;
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     document.querySelectorAll('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection===collection)));
