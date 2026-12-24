@@ -124,6 +124,8 @@ a{color:inherit;}
 .pin .cats img{position:static;width:100%;transform:none;transform-origin:center;will-change:auto;margin:0;min-height:0;opacity:1;object-fit:cover;object-position:center;}
 .cats a:hover img{filter:brightness(1.05);}
 .hero-copy .meet::after{content:"→";}
+.hero-copy .fresh{font-size:0.95rem;line-height:1.4;margin:1rem 0 0;max-width:none;}
+.hero-copy .fresh b,.hero-copy .fresh span{display:block;}
 [data-look="faces"] .hero-copy .meet,[data-look="three"] .hero-copy .meet,[data-look="board"] .hero-copy .meet{display:inline-flex;margin-top:1.3rem;}
 [data-look="faces"] .cats{display:flex;gap:8px;margin-top:1.4rem;}
 [data-look="faces"] .cats a:nth-child(n+6),[data-look="faces"] .cats .w,[data-look="faces"] .cats span{display:none;}
@@ -455,6 +457,7 @@ footer strong{font-family:var(--font-head);color:var(--white);font-size:1rem;dis
   [data-look="three"] .pin--hero{min-height:0;padding-bottom:1.8rem;}
   [data-look="three"] .pin .cats .w{border-radius:10px;}
   [data-look="board"] .cats{padding:9px 9px 7px;border-radius:12px;}
+  .hero-copy .fresh{margin-top:0.75rem;font-size:0.92rem;}
   [data-look="board"] .cats a:nth-child(n+4),[data-look="board"] .hero-copy .eyebrow{display:none;}
   /* seven centred lines is not a paragraph on a 390px screen */
   .band--peri .band-inner{text-align:left;}

@@ -84,7 +84,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   privacy page stays true. It is a test of which one leads more people to the cats; the words are the same in all four. `?look=board` shows one.
   Keep the order of the list in that script: the score is kept by it.
 - **The cats between the `home-cats` comments in `index.html`, and `assets/home/`, are written by the board's build** from the cats on the
-  board that day. Don't edit them by hand; the next build writes over them, and that is how an adopted cat leaves the home page.
+  board that day, with the count and date line under the button. Don't edit them by hand; the next build writes over them, and that is how an adopted cat leaves the home page.
 - **On the home page, every pinned scene fills the whole screen on a phone** (`.pin`, `100lvh`). At 72% the page's white showed
   below the photo while the spacers scrolled past, which were the "white strips" several sessions chased.
 - **Below the hero the home page has no pinned scene since 2026-10-27**: the drawn steps on paper, then `.living` on the
