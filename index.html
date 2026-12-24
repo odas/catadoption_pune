@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/fonts/hind-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/martel-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=445aebf6">
+<link rel="stylesheet" href="assets/style.css?v=55aaed9f">
 <!-- Most visitors go on to the board: Chrome fetches its page (the text, not the photos) while Home is read. Other browsers skip this. -->
 <!-- Four looks for the top of this page, one a day in turn (from 05:30 in India), to see which sends more people to the cats. Nothing is stored about anyone. ?look=board shows one of them. -->
 <script>(function(){var l=['photo','faces','three','board'],q=/[?&]look=(\w+)/.exec(location.search);document.documentElement.setAttribute('data-look',q&&l.indexOf(q[1])>-1?q[1]:l[Math.floor(Date.now()/864e5)%4])})()</script>
@@ -330,8 +330,8 @@ const heroCopy=document.querySelector('.hero-copy');
 const heroBand=document.querySelector('.scene .band');
 function fadeHero(){
   if(!heroCopy||!heroBand)return;
-  // on a phone, and in the look called three, the hero doesn't pin and the band never slides over the copy, so nothing needs to fade
-  if(matchMedia('(max-width:768px)').matches||document.documentElement.dataset.look==='three'){heroCopy.style.opacity='';heroCopy.style.transform='';return;}
+  // on a phone, in a very short window, and in the look called three, the hero doesn't pin and the band never slides over the copy, so nothing needs to fade
+  if(matchMedia('(max-width:768px),(max-height:590px)').matches||document.documentElement.dataset.look==='three'){heroCopy.style.opacity='';heroCopy.style.transform='';return;}
   const gap=heroBand.getBoundingClientRect().top-heroCopy.getBoundingClientRect().bottom;
   const o=Math.min(1,Math.max(0,gap/140));
   heroCopy.style.opacity=o.toFixed(3);

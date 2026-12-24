@@ -83,6 +83,8 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   (`faces`), three photos (`three`), a notice board (`board`). The small script in the head picks the day's look and stores nothing, so the
   privacy page stays true. It is a test of which one leads more people to the cats; the words are the same in all four. `?look=board` shows one.
   Keep the order of the list in that script: the score is kept by it.
+  In a window under 590px high (a phone held sideways) no look pins or fades; the top takes the height it needs. The number is in `style.css` and
+  in `fadeHero` in `index.html`; change both. After adding a line to the top, look at 851 × 393 and 1366 × 600: the copy grows upward, into the logo.
 - **The cats between the `home-cats` comments in `index.html`, and `assets/home/`, are written by the board's build** from the cats on the
   board that day, with the count and date line under the button. Don't edit them by hand; the next build writes over them, and that is how an adopted cat leaves the home page.
 - **On the home page, every pinned scene fills the whole screen on a phone** (`.pin`, `100lvh`). At 72% the page's white showed
