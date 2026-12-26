@@ -293,6 +293,7 @@ a{color:inherit;}
 .seen--list .seen-tile--insta .seen-pic{aspect-ratio:16/9;display:grid;place-items:center;}
 .seen--list .seen-tile--insta .seen-pic img{width:54px;height:54px;border-radius:50%;}
 .seen--list .seen-tile--tall .seen-pic img{object-position:center 30%;}
+@media(min-width:761px) and (max-width:1000px){.seen--list .seen-tile{grid-template-columns:1fr;gap:0.6rem;align-content:start;}.seen--list{align-items:start;}} /* a tablet: beside the picture the words had 75px */
 @media(max-width:760px){.seen--list{grid-template-columns:1fr;gap:0.8rem;}.seen--list .seen-tile{grid-template-columns:104px 1fr;}}
 
 .living-go{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:clamp(2rem,5vh,2.8rem);}
