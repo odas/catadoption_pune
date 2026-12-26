@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- noindex on purpose: send-a-cat.html is the page to find in a search, and it links here. -->
+<meta name="robots" content="noindex">
+<title>Send us a cat with this form — catadoption_pune</title>
+<meta name="description" content="For indie cats in Pune and PCMC that need a home. Send photos and a way to reach you. No Instagram needed.">
+<link rel="canonical" href="https://catadoption.in/send-a-cat-form.html">
+<link rel="icon" href="assets/medallion.jpg" type="image/jpeg">
+<meta property="og:title" content="Send us a cat with this form">
+<meta property="og:description" content="For indie cats in Pune and PCMC that need a home. Send photos and a way to reach you. No Instagram needed.">
+<meta property="og:image" content="https://catadoption.in/assets/share/send-a-cat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://catadoption.in/send-a-cat-form.html">
+<meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/hind-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/martel-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=579a6dfb">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://catadoption.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Send us a cat", "item": "https://catadoption.in/send-a-cat.html"},
+    {"@type": "ListItem", "position": 3, "name": "The form"}
+  ]
+}
+</script>
+<style>
+/* Form controls for this page only, built from the site's own variables. */
+.send-form{display:grid;grid-template-columns:minmax(0,1fr);gap:1.9rem;}
+[hidden]{display:none!important;}
+.q{display:grid;grid-template-columns:minmax(0,1fr);gap:0.45rem;min-width:0;border:0;}
+.q>label:not(.opt),.q>legend,.q>.lab{font-family:var(--font-head);font-weight:700;font-size:var(--s1);line-height:1.3;}
+.q>legend{padding:0;margin-bottom:0.45rem;}
+.q .hint{font-size:1rem;line-height:1.5;}
+.q input[type=text],.q input[type=tel],.q textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
+.q textarea{min-height:8.5rem;resize:vertical;line-height:1.5;}
+.q ::placeholder{color:rgba(20,17,24,0.6);}
+.q .pair{display:grid;gap:0.9rem;margin-top:0.3rem;}
+.q .pair label{display:grid;gap:0.3rem;font-weight:600;}
+@media(min-width:620px){.q .pair{grid-template-columns:1fr 1fr;}}
+.opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.65rem 0;line-height:1.5;cursor:pointer;}
+.opt input{flex:none;width:1.5rem;height:1.5rem;margin:0.05rem 0 0;accent-color:var(--ink);}
+.pick{position:relative;justify-self:start;cursor:pointer;}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:3px;}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0.7rem;list-style:none;max-width:26rem;}
+.prose .thumbs{margin:0.4rem 0 0.2rem;}
+.prose .thumbs:empty{display:none;}
+.prose .thumbs li{position:relative;margin:0;}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:var(--edge);border-radius:var(--r-sm);background:var(--paper);}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;}
+.thumbs button span{width:28px;height:28px;border-radius:50%;background:var(--white);border:var(--edge);display:grid;place-items:center;font:600 1rem/1 var(--font-body);color:var(--ink);}
+.err{font-weight:600;background:var(--butter);border-left:5px solid var(--ink);padding:0.5rem 0.75rem;line-height:1.45;}
+.err:empty{display:none;}
+.bad input[type=text],.bad input[type=tel]{border-width:3px;}
+.part{border-top:1.5px dashed var(--dash);padding-top:1.6rem;}
+.prose .part h2{font-size:var(--s2);margin:0 0 0.2rem;}
+.prose .part p{margin:0;}
+.note{border:var(--edge);border-radius:var(--r);background:var(--butter);padding:1rem 1.1rem;margin-bottom:1.6rem;}
+.prose .note p{margin:0;}
+.prose .send-row .btn{margin:0;width:100%;max-width:22rem;}
+.btn[disabled]{opacity:0.65;cursor:progress;}
+.send-row{display:grid;gap:0.9rem;}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.done{outline:none;}
+.prose .done h2{margin-top:0;}
+.update{margin-top:3.2rem;}
+.update .send-form{gap:1.5rem;padding-top:0.4rem;}
+</style>
+</head>
+<body>
+
+<header class="nav nav--solid">
+  <a class="brand" href="./"><img src="assets/medallion.jpg" alt="catadoption_pune medallion — two cuddling cats" width="400" height="400">catadoption_pune</a>
+  <nav>
+    <a href="adopt.html">Adopt</a>
+    <a href="adoptable.html">Meet the cats</a>
+    <a href="learn.html">Cat care</a>
+    <a href="about.html">About</a>
+    <a href="resources.html">Emergency</a>
+    <a href="shop.html">Shop</a>
+    <a class="pill" href="https://www.instagram.com/catadoption_pune/">Instagram</a>
+  </nav>
+</header>
+
+<section class="page-hero page-hero--sage page-hero--compact" style="--col:42rem">
+  <p class="crumb"><a href="./">Home</a> › <a href="send-a-cat.html">Send us a cat</a> › The form</p>
+  <h1>Have a cat that needs a home? <span class="hl">Tell us here.</span></h1>
+  <p class="sub">For indie cats in Pune and PCMC. We need photos and a way to reach you. The rest helps, but you can leave it blank.</p>
+</section>
+
+<main class="prose">
+
+<noscript><div class="note"><p>This form can't open on your phone's browser. Please message us on <a href="https://www.instagram.com/catadoption_pune/">Instagram</a>, or email the photos to <a href="mailto:thecatnipclowder@gmail.com">thecatnipclowder@gmail.com</a>.</p></div></noscript>
+
+<div class="note" id="notice" role="status" hidden><p></p></div>
+
+<form class="send-form" id="cat" novalidate>
+
+  <p style="margin:0">The cat stays with you until it is adopted. We are a notice-board, not a shelter. Is it hurt? <a href="resources.html">Call for help first</a>. A newborn without its mother? <a href="found-kitten-pune.html">Read this first</a>.</p>
+
+  <div class="q" id="q-photos">
+    <span class="lab" id="l-photos">Photos</span>
+    <span class="hint" id="h-photos">1 to 6 photos. In daylight, with no flash, and the whole cat in the picture. One litter goes in one form. A grown cat gets its own form.</span>
+    <ul class="thumbs" id="thumbs"></ul>
+    <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="l-photos pick-label" aria-describedby="h-photos e-photos"></span>
+    <p class="err" id="e-photos" role="alert"></p>
+  </div>
+
+  <div class="q" id="q-contact" role="group" aria-labelledby="l-contact" aria-describedby="h-contact">
+    <span class="lab" id="l-contact">How can an adopter reach you?</span>
+    <span class="hint" id="h-contact">One of these is enough. It goes on the public post, and people will call or message you there.</span>
+    <div class="pair">
+      <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
+      <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
+    </div>
+    <label class="opt" id="tag-row" hidden><input type="checkbox" name="may_tag" value="yes"><span>You can tag me and credit my photos.</span></label>
+    <p class="err" id="e-contact" role="alert"></p>
+  </div>
+
+  <div class="part"><h2>If you know it</h2><p>Leave blank what you don't know.</p></div>
+
+  <div class="q">
+    <label for="f-name">Your name</label>
+    <span class="hint" id="h-name">First name is fine. It goes on the post, beside your number.</span>
+    <input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="h-name">
+  </div>
+
+  <div class="q">
+    <label for="f-area">Where is the cat?</label>
+    <span class="hint" id="h-area">Just the area, like Kothrud or Wakad. Not your address.</span>
+    <input id="f-area" name="area" type="text" autocomplete="off" maxlength="120" aria-describedby="h-area">
+  </div>
+
+  <div class="q">
+    <label for="f-age">How old is it?</label>
+    <span class="hint" id="h-age">Your best guess, like 2 months. If it is a grown cat, say grown cat.</span>
+    <input id="f-age" name="age" type="text" autocomplete="off" maxlength="120" aria-describedby="h-age">
+  </div>
+
+  <div class="q">
+    <label for="f-about">Anything else about the cat?</label>
+    <span class="hint" id="h-about">How many there are, male or female, shy or friendly, dewormed or vaccinated. "Not yet" is fine. Write in any language, like you would tell a friend.</span>
+    <textarea id="f-about" name="about" maxlength="1500" aria-describedby="h-about"></textarea>
+  </div>
+
+  <fieldset class="q">
+    <legend>Can you keep it until someone adopts it?</legend>
+    <span class="hint">It can take a week, it can take a month, and there may be no calls at all.</span>
+    <label class="opt"><input type="radio" name="keep" value="yes"><span>Yes</span></label>
+    <label class="opt"><input type="radio" name="keep" value="some_days"><span>Only for some days</span></label>
+    <label class="opt"><input type="radio" name="keep" value="no"><span>No</span></label>
+    <p id="keep-help" hidden>You can still send this. Please also ask family and friends if someone can keep it for now, because we have no place to take it.</p>
+  </fieldset>
+
+  <div class="trap" aria-hidden="true"><label>Leave this empty<input name="trap" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="q part" id="q-consent">
+    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
+    <p class="err" id="e-consent" role="alert"></p>
+  </div>
+
+  <div class="send-row">
+    <p class="err" id="e-send" role="alert"></p>
+    <button class="btn" id="send" type="submit">Send it to us</button>
+    <p id="wait" role="status" hidden>Sending your photos. On slow internet this can take a few minutes. Please keep this page open.</p>
+    <p style="margin:0">Until the cat is posted, only we see this, and Claude, the AI that helps us sort the cats. <a href="privacy.html#send-form">How we keep it</a>.</p>
+  </div>
+</form>
+
+<section class="done" id="done" tabindex="-1" hidden>
+  <h2>We got it. Thank you.</h2>
+  <p>A person checks every cat before it goes up. Not every cat goes up, and we can't say how soon. We don't send a reply to this form.</p>
+  <p>If yours goes up, it will be on <a href="adoptable.html">the page with all our cats</a>, and people will call or message you directly.</p>
+  <p>When the cat finds a home, please come back and tell us at the bottom of this page, so the calls stop.</p>
+  <p><button class="btn" id="another" type="button">Send another cat</button></p>
+</section>
+
+<details class="acc update" id="update">
+  <summary>Already sent us a cat?</summary>
+  <div class="acc-body">
+    <form class="send-form" id="upd" novalidate>
+      <p style="margin:0">Tell us here when the cat is adopted, or when you want something changed or taken down.</p>
+      <div class="q" id="q-ucontact">
+        <label for="u-contact">The phone number or Instagram name on the post</label>
+        <input id="u-contact" name="contact" type="text" autocomplete="off" autocapitalize="none" maxlength="60" aria-describedby="e-ucontact">
+        <p class="err" id="e-ucontact" role="alert"></p>
+      </div>
+      <fieldset class="q" id="q-what">
+        <legend>What happened?</legend>
+        <label class="opt"><input type="radio" name="what" value="adopted"><span>The cat is adopted</span></label>
+        <label class="opt"><input type="radio" name="what" value="remove"><span>Please take the post down</span></label>
+        <label class="opt"><input type="radio" name="what" value="change"><span>Something needs changing</span></label>
+        <label class="opt"><input type="radio" name="what" value="mistake"><span>Someone gave my number without asking me</span></label>
+        <p class="err" id="e-what" role="alert"></p>
+      </fieldset>
+      <div class="q">
+        <label for="u-details">Which cat, and anything else</label>
+        <textarea id="u-details" name="details" maxlength="600" style="min-height:5.5rem"></textarea>
+      </div>
+      <div class="send-row">
+        <p class="err" id="e-usend" role="alert"></p>
+        <button class="btn" id="usend" type="submit">Tell us</button>
+        <p id="udone" role="status" tabindex="-1" hidden>We got it. Thank you. We will see to it when we next update the page of cats.</p>
+      </div>
+    </form>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  <strong>catadoption_pune</strong>
+  Volunteer-run virtual adoption network — not an NGO, not a shelter.<br>
+  No public phone number or physical address. For <a href="resources.html">urgent cases, contact a registered NGO</a>.
+  <div class="foot-links">
+    <a href="https://www.instagram.com/catadoption_pune/">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61561193797883">Facebook</a>
+    <a href="https://www.youtube.com/channel/UCrW1o8IspYhWa-rP7UBQ2bQ">YouTube</a>
+    <a href="send-a-cat.html">Send us a cat</a>
+    <a href="mailto:thecatnipclowder@gmail.com">Email</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="about.html#paid-for">How this is paid for</a>
+  </div>
+  <p class="trust">★ 4.1 on Google (40+ reviews) · 1,300+ on Instagram · ~120 indies rehomed since May 2024</p>
+</footer>
+
+<script>
+(function () {
+  // The web app's address. While it is empty the page says the form is not switched on, and sends nothing.
+  var ENDPOINT = '';
+  var MAX_PHOTOS = 6, MAX_BYTES = 900000, WAIT_MS = 240000;
+  var IG = '<a href="https://www.instagram.com/catadoption_pune/">message us on Instagram</a>';
+
+  var T = {
+    off:      'This form is not switched on yet, so nothing you fill here will reach us. Please ' + IG + '.',
+    closed:   'The form is closed right now, so we can\'t take a cat here. Please ' + IG + '.',
+    full:     'We have as many cats as we can read today, so this one did not reach us. Everything is still here. Please try tomorrow, or ' + IG + '.',
+    broke:    'Something broke on our side and this did not reach us. Everything is still here. Please press the button again in a few minutes, or ' + IG + '.',
+    offline:  'There is no internet right now, so nothing was sent. Everything is still here. Press the button again when the internet is back.',
+    back:     'The internet is back. Please press the button again.',
+    unsure:   'We can\'t tell if this reached us. Everything is still here. Please press the button again. We won\'t get it twice.',
+    noPhoto:  'Please add at least one photo. It is the first thing an adopter looks at.',
+    six:      'We can take 6 photos, so we kept the first 6.',
+    opening:  'Opening your photos…',
+    unread:   'We couldn\'t open one of your photos. Please take a screenshot of it on your phone, and add the screenshot.',
+    noContact:'Please give a phone number or an Instagram name, so an adopter can reach you.',
+    phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram name.',
+    insta:    'Please check this Instagram name. It can only have letters, numbers, dots and underscores.',
+    consent:  'Please tick this box. We can\'t post the cat without your yes.',
+    uContact: 'Please give the phone number or Instagram name on the post, so we can find it.',
+    uWhat:    'Please pick one.',
+    fix:      'Something above needs a look before this can go.'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('cat'), upd = $('upd');
+  var photos = [];        // JPEGs as base64, in the order picked
+  var busy = false, opening = false, waitingForNet = false;
+
+  function err(id, html) { $(id).innerHTML = html || ''; var q = $(id).closest('.q'); if (q) q.classList.toggle('bad', !!html); }
+  function notice(html) { $('notice').hidden = !html; $('notice').firstElementChild.innerHTML = html || ''; }
+  function val(f, name) {
+    var el = f.elements[name];
+    if (!el) return '';
+    if (el.type === 'checkbox') return el.checked ? el.value : '';
+    return String(el.value || '').trim();
+  }
+  function count(what) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'send-form/' + what, title: 'Send form: ' + what, event: true }); }
+  function newId() {
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  // +91, a leading 0, spaces and Devanagari digits all come down to the ten digits.
+  function tenDigits(s) {
+    var d = s.replace(/[०-९]/g, function (c) { return c.charCodeAt(0) - 0x966; }).replace(/\D/g, '');
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    return d;
+  }
+  function igName(s) { return s.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[?#].*$/, '').replace(/^@/, '').replace(/\/+$/, '').trim(); }
+
+  // ---- photos: each is redrawn as a smaller JPEG, which also drops the location a phone saves inside it
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'), out = '', tries = [[1600, 0.82], [1600, 0.68], [1200, 0.68], [1000, 0.5]];
+          for (var i = 0; i < tries.length; i++) {
+            var s = Math.min(1, tries[i][0] / Math.max(img.naturalWidth, img.naturalHeight));
+            c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+            var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+            out = c.toDataURL('image/jpeg', tries[i][1]);
+            if (out.length * 0.75 <= MAX_BYTES) break;
+          }
+          c.width = c.height = 1;
+          if (out.indexOf('data:image/jpeg;base64,') !== 0 || out.length * 0.75 > MAX_BYTES) throw new Error('unreadable');
+          resolve(out.slice(23));
+        } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+      };
+      img.src = url;
+    });
+  }
+
+  function drawThumbs() {
+    var list = $('thumbs'); list.textContent = '';
+    photos.forEach(function (b64, i) {
+      var li = document.createElement('li'), im = document.createElement('img'), b = document.createElement('button'), x = document.createElement('span');
+      im.src = 'data:image/jpeg;base64,' + b64; im.alt = 'Photo ' + (i + 1);
+      b.type = 'button'; b.setAttribute('aria-label', 'Remove photo ' + (i + 1)); x.textContent = '×'; b.appendChild(x);
+      b.addEventListener('click', function () { if (busy) return; photos.splice(i, 1); err('e-photos'); drawThumbs(); save(); });
+      li.appendChild(im); li.appendChild(b); list.appendChild(li);
+    });
+    $('pick-label').textContent = photos.length ? 'Add more photos' : 'Add photos';
+    $('f-photos').closest('.pick').style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
+  }
+
+  $('f-photos').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files || []), msg = '';
+    this.value = '';                       // so the same photo can be picked again after it is removed
+    if (!files.length || opening || busy) return;
+    opening = true; $('pick-label').textContent = T.opening; err('e-photos');
+    askIfOpen();
+    // One at a time: a cheap phone can run out of memory opening six big photos together.
+    files.reduce(function (p, f) {
+      return p.then(function () {
+        if (photos.length >= MAX_PHOTOS) { msg = msg || T.six; return; }
+        return shrink(f).then(function (b64) { if (photos.indexOf(b64) < 0) photos.push(b64); }, function () { msg = T.unread; });
+      });
+    }, Promise.resolve()).then(function () { opening = false; drawThumbs(); err('e-photos', msg); save(); });
+  });
+
+  // ---- a draft on this phone only, so going back or a closed page loses nothing. Cleared once the cat is sent.
+  var FIELDS = ['phone', 'instagram', 'may_tag', 'rescuer_name', 'area', 'age', 'about', 'keep', 'consent'];
+  var draft = '';
+  try { draft = sessionStorage.getItem('cat-draft') || ''; } catch (e) {}
+  function read() { var o = {}; FIELDS.forEach(function (k) { o[k] = val(form, k); }); return o; }
+  function fill(o) {
+    FIELDS.forEach(function (k) {
+      var el = form.elements[k]; if (!el || o[k] === undefined) return;
+      if (el.type === 'checkbox') el.checked = !!o[k]; else el.value = o[k];
+    });
+    showExtras();
+  }
+  function shelf(use) {                    // the photos' place on the phone: too big for sessionStorage
+    try {
+      var r = indexedDB.open('send-a-cat', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('drafts'); };
+      r.onsuccess = function () { try { use(r.result.transaction('drafts', 'readwrite').objectStore('drafts')); } catch (e) {} };
+    } catch (e) {}
+  }
+  function save() {
+    try { if (!draft) sessionStorage.setItem('cat-draft', draft = newId()); sessionStorage.setItem('cat-words', JSON.stringify(read())); } catch (e) {}
+    shelf(function (s) { s.put({ at: Date.now(), photos: photos }, draft); });
+  }
+  function forget() {
+    var was = draft; draft = ''; delete tries['rescuer-form']; keepTries();
+    try { sessionStorage.removeItem('cat-draft'); sessionStorage.removeItem('cat-words'); } catch (e) {}
+    shelf(function (s) { s.delete(was); });
+  }
+  function restore() {
+    try { fill(JSON.parse(sessionStorage.getItem('cat-words') || '{}')); } catch (e) {}
+    shelf(function (s) {
+      s.openCursor().onsuccess = function () {
+        var c = this.result; if (!c) return;
+        if (c.key === draft) { if (!photos.length) { photos = c.value.photos || []; drawThumbs(); } }
+        else if (Date.now() - c.value.at > 86400000) c.delete();     // someone never came back: gone after a day
+        c.continue();
+      };
+    });
+  }
+  // An answered question loses its warning at once.
+  [form, upd].forEach(function (f) { f.addEventListener('input', function (e) {
+    var q = e.target.closest('.q'), w = q && q.querySelector('.err'); if (w && w.id !== 'e-photos') { err(w.id); err('e-send'); err('e-usend'); }
+  }); });
+  var later; form.addEventListener('input', function () { showExtras(); clearTimeout(later); later = setTimeout(save, 400); });
+  function showExtras() {
+    $('tag-row').hidden = !val(form, 'instagram');
+    $('keep-help').hidden = !/^(no|some_days)$/.test(val(form, 'keep'));
+  }
+
+  // ---- talking to the web app. text/plain, because a Google web app does not answer the check a browser makes before JSON.
+  function call(url, opts, ms) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, ms);
+    opts.signal = stop.signal;
+    return fetch(url, opts).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
+  var asked = false;
+  function askIfOpen() {
+    if (asked || !ENDPOINT) return; asked = true;
+    call(ENDPOINT, {}, 20000).then(function (r) { if (r.ok && r.open === false) notice(T.closed); }, function () { asked = false; });
+  }
+  // The same words and photos keep one id, even after a reload, so a second try is never a second cat. Changed ones get a new id.
+  var tries = {};
+  try { tries = JSON.parse(sessionStorage.getItem('cat-tries') || '{}'); } catch (e) {}
+  function tryId(name, what) {
+    var h = 0; for (var i = 0; i < what.length; i++) h = (h * 31 + what.charCodeAt(i)) | 0;
+    var sig = what.length + ':' + h;
+    if (!tries[name] || tries[name].sig !== sig) tries[name] = { sig: sig, id: newId() };
+    keepTries(); return tries[name].id;
+  }
+  function keepTries() { try { sessionStorage.setItem('cat-tries', JSON.stringify(tries)); } catch (e) {} }
+  // Resolves with {ok, id} or {error}. A lost reply is looked up once before we say we don't know.
+  function post(name, fields, extra) {
+    var id = tryId(name, JSON.stringify([fields, extra.photos || []])), body = { form: name, client_id: id, fields: fields, photos: extra.photos || [], trap: extra.trap || '' };
+    return call(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }, WAIT_MS)
+      .catch(function () {
+        if (navigator.onLine === false) return { error: 'offline' };
+        return call(ENDPOINT + '?form=' + name + '&check=' + id, {}, 30000)
+          .then(function (r) { return r.ok && r.id ? r : { error: 'unsure' }; }, function () { return { error: navigator.onLine === false ? 'offline' : 'unsure' }; });
+      });
+  }
+  function why(r) { return r.error === 'offline' ? T.offline : r.error === 'unsure' ? T.unsure : r.error === 'full' ? T.full : r.error === 'closed' ? T.closed : T.broke; }
+  window.addEventListener('online', function () { if (waitingForNet) { waitingForNet = false; err('e-send', T.back); } });
+  window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+  function lock(on) { busy = on; $('send').disabled = on; $('send').textContent = on ? 'Sending…' : 'Send it to us'; $('wait').hidden = !on; }
+  function goTo(id, focus) { $(id).scrollIntoView({ block: 'center' }); if (focus) $(focus).focus({ preventScroll: true }); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy || opening) return;
+    var f = read(), first = null, phoneTyped = f.phone;
+    function bad(box, msg, at, focus) { err(box, msg); first = first || [at, focus]; }
+    ['e-photos', 'e-contact', 'e-consent', 'e-send'].forEach(function (x) { err(x); });
+    f.phone = tenDigits(f.phone); f.instagram = igName(f.instagram); if (!f.instagram) f.may_tag = '';
+    if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
+    if (!phoneTyped && !f.instagram) bad('e-contact', T.noContact, 'q-contact', 'f-phone');
+    else if (phoneTyped && !/^[6-9]\d{9}$/.test(f.phone)) bad('e-contact', T.phone, 'q-contact', 'f-phone');
+    else if (f.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(f.instagram)) bad('e-contact', T.insta, 'q-contact', 'f-instagram');
+    if (f.consent !== 'yes') bad('e-consent', T.consent, 'q-consent', null);
+    if (first) { err('e-send', T.fix); return goTo(first[0], first[1]); }
+    if (!ENDPOINT) return err('e-send', T.off);
+    if (navigator.onLine === false) { waitingForNet = true; return err('e-send', T.offline); }
+
+    lock(true); save();
+    post('rescuer-form', f, { photos: photos, trap: val(form, 'trap') }).then(function (r) {
+      lock(false);
+      if (!r.ok) { waitingForNet = r.error === 'offline'; count('failed'); return err('e-send', why(r)); }
+      count('sent'); forget(); clearTimeout(later);
+      form.hidden = true; notice(''); $('update').open = false; $('done').hidden = false; $('done').focus({ preventScroll: true }); window.scrollTo(0, 0);
+    });
+  });
+
+  // The next cat keeps the number, the names and the area; the rest belonged to the last one.
+  $('another').addEventListener('click', function () {
+    var keep = read();
+    form.reset(); photos = []; drawThumbs();
+    fill({ phone: keep.phone, instagram: keep.instagram, may_tag: keep.may_tag, rescuer_name: keep.rescuer_name, area: keep.area });
+    $('done').hidden = true; form.hidden = false; goTo('q-photos', 'f-photos');
+  });
+
+  upd.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var f = { contact: val(upd, 'contact'), what: val(upd, 'what'), details: val(upd, 'details') };
+    err('e-ucontact', f.contact ? '' : T.uContact); err('e-what', f.what ? '' : T.uWhat); err('e-usend');
+    if (!f.contact) return goTo('q-ucontact', 'u-contact');
+    if (!f.what) return goTo('q-what');
+    if (!ENDPOINT) return err('e-usend', T.off);
+    if (navigator.onLine === false) return err('e-usend', T.offline);
+    busy = true; $('usend').disabled = true; $('usend').textContent = 'Sending…'; $('udone').hidden = true;
+    post('rescuer-updates', f, {}).then(function (r) {
+      busy = false; $('usend').disabled = false; $('usend').textContent = 'Tell us';
+      if (!r.ok) return err('e-usend', why(r));
+      delete tries['rescuer-updates']; keepTries(); upd.reset(); $('udone').hidden = false; $('udone').focus();
+    });
+  });
+
+  if (location.hash === '#update') $('update').open = true;
+  if (!ENDPOINT) notice(T.off);
+  restore(); drawThumbs(); showExtras();
+})();
+</script>
+<script defer src="assets/analytics.js"></script>
+</body>
+</html>

@@ -178,6 +178,12 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   Since 2026-09-26 the home page draws them. Since 2026-11-07 it shows only the three steps, as the cat card's back
   does: the two "why" drawings and their sentence repeated the band's paragraph, so they came out (owner's yes).
 
+- **`send-a-cat-form.html` is the one page that sends anything anywhere**, and `privacy.html` § "When you send us a cat with the form" says what happens
+  to it. Change the two together. On the form itself: only photos, one contact and the consent box are needed, and nothing else becomes required; no
+  menu of sex, colour or breed; nothing about money; no promise of a reply or a time. It must never say a cat was sent unless the reply says so: with
+  `ENDPOINT` empty it says the form is not switched on. Requests stay `text/plain` with no upload-progress listener, because the web app behind it
+  can't answer a browser's OPTIONS check. What a visitor types is kept on their own phone until it is sent, then cleared.
+
 - **New articles copy `article-template.html`**, follow the comments inside it, and get
   added to `sitemap.xml`.
 - **Each guide shares with its own picture**, `assets/share/<page>.jpg`: 1200×630, its top photo or drawn card, its
@@ -284,7 +290,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
 ## Layout
 
 `index` · `about` · `adopt` · `adopter-form` · `learn` (the care hub) · `shop` · `resources` (Emergency &
-NGOs) · `send-a-cat` (the rescuer's door) · `privacy` and the articles ·
+NGOs) · `send-a-cat` (the rescuer's door) · `send-a-cat-form` (the same door for someone not on Instagram; `noindex`, linked from `send-a-cat`) · `privacy` and the articles ·
 `adoptable.html` (the board) · `blog.html` and `visit.html` (redirects; the Maps page merged into About on 2026-10-16) · `article-template.html` · `404.html`.
 Twenty-four pages are in the sitemap (the shop since 2026-09-26; `visit` left it 2026-10-16; the scratching guide since 2026-11-03, the cats' house since 2026-11-06; the litter-box guide and the monsoon page since 2026-12-03, the monsoon half split out of the litter test); the template, the redirects and 404 deliberately are not.
 **Short URLs** (2026-09-23): eleven one-line doorways — `/hair` `/clean` `/day-one` `/net`
