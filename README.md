@@ -105,7 +105,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   kept on this site with a link out, never an embed.
 - **`.living` is the guides-and-videos half of the work** (2026-10-23; moved above the closing ask 2026-10-27): still
   tiles (full videos, or a guide until its full video is up) and links to the care hub and the shop. Its tiles carry no
-  affiliate link and no disclosure; the ask to buy stays on the pages that carry the links. **The one line on how the
+  affiliate link and no disclosure; the disclosure stays on the pages that carry the links. **The one line on how the
   site is paid for (`.paid`) sits below the closing ask**, so a purchase never reads as part of getting a cat. Under the
   tiles, the cats' house doorway (`.house-door`, 2026-11-07) links to `cats-house.html`, never to Amazon, and its words
   say nothing about buying, for the same reason. **One picture leads each section** (owner's yes, 2026-11-07): the house
@@ -132,9 +132,9 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   aged without anyone noticing, and had already drifted into two different wordings. If a number
   looks wrong, say so in the commit message rather than correcting it here.
 - **How the site is paid for is said in one place, `about.html#paid-for`**, which the footer links
-  to. The one exception is the shop's banner, which carries the owner's own fuller note (2026-11-16: the ask, that rescuers
-  and adopters are never charged, the domain and AI it pays for, a volunteer on weekend hours) before Amazon's sentence. The one-sentence ask sits only after the affiliate disclosure, on pages that already carry
-  links. Neither goes on the board or the emergency page: next to a cat, it could read as paying
+  to. The one exception is the shop's banner, which carries the owner's own fuller note (2026-11-16: that rescuers and
+  adopters are never charged, the domain and AI the owner pays for, a volunteer on weekend hours) after Amazon's sentence. No page asks
+  readers to buy through a link to support the site (2026-12-26): Amazon India's rules don't allow it. Neither note goes on the board or the emergency page: next to a cat, it could read as paying
   for the cat, and adoption here is free.
 - **`shop.html` is Amazon only, and every card carries the free or cheaper version.** One card per product the
   guides already link, in the owner's words from that guide, with the free version's label on butter (the sketchbook layer's
