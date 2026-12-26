@@ -448,7 +448,7 @@
       lock(false);
       if (!r.ok) { waitingForNet = r.error === 'offline'; count('failed'); return err('e-send', why(r)); }
       count('sent'); forget(); clearTimeout(later);
-      form.hidden = true; notice(''); $('update').open = false; $('done').hidden = false; $('done').focus({ preventScroll: true }); window.scrollTo(0, 0);
+      form.hidden = true; notice(''); $('update').open = false; $('done').hidden = false; $('done').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' });
     });
   });
 
