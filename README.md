@@ -179,7 +179,7 @@ these files *are* the site. GitHub Pages serves them; a push to `main` deploys.
   does: the two "why" drawings and their sentence repeated the band's paragraph, so they came out (owner's yes).
 
 - **`send-a-cat-form.html` is the one page that sends anything anywhere**, and `privacy.html` § "When you send us a cat with the form" says what happens
-  to it. Change the two together. On the form itself: only photos, one contact and the consent box are needed, and nothing else becomes required; no
+  to it. Change the two together. On the form itself: only photos, the area, one contact and the consent box are needed, and nothing else becomes required; the rest is asked kindly, never with "you can leave it blank"; the hints are fixed lines (`TIPS`, `WORDS`), chosen on the phone; no
   menu of sex, colour or breed; nothing about money; no promise of a reply or a time. It must never say a cat was sent unless the reply says so: with
   `ENDPOINT` empty it says the form is not switched on. Requests stay `text/plain` with no upload-progress listener, because the web app behind it
   can't answer a browser's OPTIONS check. What a visitor types is kept on their own phone until it is sent, then cleared.

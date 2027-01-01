@@ -6,11 +6,11 @@
 <!-- noindex on purpose: send-a-cat.html is the page to find in a search, and it links here. -->
 <meta name="robots" content="noindex">
 <title>Send us a cat with this form — catadoption_pune</title>
-<meta name="description" content="For indie cats in Pune and PCMC that need a home. Send photos and a way to reach you. No Instagram needed.">
+<meta name="description" content="For indie cats in Pune and PCMC that need a home. Send photos and tell us about the cat. No Instagram needed.">
 <link rel="canonical" href="https://catadoption.in/send-a-cat-form.html">
 <link rel="icon" href="assets/medallion.jpg" type="image/jpeg">
 <meta property="og:title" content="Send us a cat with this form">
-<meta property="og:description" content="For indie cats in Pune and PCMC that need a home. Send photos and a way to reach you. No Instagram needed.">
+<meta property="og:description" content="For indie cats in Pune and PCMC that need a home. Send photos and tell us about the cat. No Instagram needed.">
 <meta property="og:image" content="https://catadoption.in/assets/share/send-a-cat.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,6 +45,19 @@
 .q .pair{display:grid;gap:0.9rem;margin-top:0.3rem;}
 .q .pair label{display:grid;gap:0.3rem;font-weight:600;}
 @media(min-width:620px){.q .pair{grid-template-columns:1fr 1fr;}}
+.q select{width:100%;font:inherit;color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
+.q .guess{display:grid;gap:0.3rem;font:600 1.0625rem/1.4 var(--font-body);margin-top:0.5rem;}
+.chips{display:flex;flex-wrap:wrap;gap:0.6rem;}
+.chip{position:relative;cursor:pointer;}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
+.chip span{display:grid;place-items:center;min-height:48px;padding:0.5rem 1.05rem;border:var(--edge);border-radius:999px;background:var(--white);font-weight:600;line-height:1.2;}
+.chip input:checked+span{background:var(--yellow);}
+.chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px;}
+.tip{background:var(--sky);border-radius:var(--r-sm);padding:0.7rem 0.9rem;line-height:1.5;margin:0.3rem 0 0;}
+.prose .tip{margin:0.3rem 0 0;}
+.tip:empty{display:none;}
+.why summary{cursor:pointer;padding:0.6rem 0;text-decoration:underline;text-underline-offset:4px;}
+.prose .why p{margin:0 0 0.4rem;}
 .opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.65rem 0;line-height:1.5;cursor:pointer;}
 .opt input{flex:none;width:1.5rem;height:1.5rem;margin:0.05rem 0 0;accent-color:var(--ink);}
 .pick{position:relative;justify-self:start;cursor:pointer;}
@@ -59,7 +72,7 @@
 .thumbs button span{width:28px;height:28px;border-radius:50%;background:var(--white);border:var(--edge);display:grid;place-items:center;font:600 1rem/1 var(--font-body);color:var(--ink);}
 .err{font-weight:600;background:var(--butter);border-left:5px solid var(--ink);padding:0.5rem 0.75rem;line-height:1.45;}
 .err:empty{display:none;}
-.bad input[type=text],.bad input[type=tel]{border-width:3px;}
+.bad input[type=text],.bad input[type=tel],.bad select{border-width:3px;}
 .part{border-top:1.5px dashed var(--dash);padding-top:1.6rem;}
 .prose .part h2{font-size:var(--s2);margin:0 0 0.2rem;}
 .prose .part p{margin:0;}
@@ -93,7 +106,7 @@
 <section class="page-hero page-hero--sage page-hero--compact" style="--col:42rem">
   <p class="crumb"><a href="./">Home</a> › <a href="send-a-cat.html">Send us a cat</a> › The form</p>
   <h1>Have a cat that needs a home? <span class="hl">Tell us here.</span></h1>
-  <p class="sub">For indie cats in Pune and PCMC. We need photos and a way to reach you. The rest helps, but you can leave it blank.</p>
+  <p class="sub">For indie cats in Pune and PCMC. It is free. Tell us about the cat like you would tell a friend, and "don't know" is a fine answer too.</p>
 </section>
 
 <main class="prose">
@@ -104,66 +117,119 @@
 
 <form class="send-form" id="cat" novalidate>
 
-  <p style="margin:0">The cat stays with you until it is adopted. We are a notice-board, not a shelter. Is it hurt? <a href="resources.html">Call for help first</a>. A newborn without its mother? <a href="found-kitten-pune.html">Read this first</a>.</p>
+  <p style="margin:0">The kitten stays at your place till someone adopts. We have no shelter, only a page and many people who like cats. Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
 
   <div class="q" id="q-photos">
     <span class="lab" id="l-photos">Photos</span>
-    <span class="hint" id="h-photos">1 to 6 photos. In daylight, with no flash, and the whole cat in the picture. One litter goes in one form. A grown cat gets its own form.</span>
+    <span class="hint" id="h-photos">Up to 6. In the daytime, inside the house, no flash. Won't sit still? Wait till it falls asleep. Brothers and sisters can come together. A big cat gets its own form.</span>
     <ul class="thumbs" id="thumbs"></ul>
     <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="l-photos pick-label" aria-describedby="h-photos e-photos"></span>
     <p class="err" id="e-photos" role="alert"></p>
+    <p class="tip" id="t-photos" role="status"></p>
+  </div>
+
+  <fieldset class="q" id="q-age">
+    <legend>How big is it?</legend>
+    <span class="hint">Go by what it can do. <a href="found-kitten-pune.html">More on telling the age</a>.</span>
+    <label class="opt"><input type="radio" name="age_group" value="tiny_alone"><span>Tiny, and no mother around. Eyes closed, or can't walk properly</span></label>
+    <label class="opt"><input type="radio" name="age_group" value="tiny_mother"><span>Tiny, and its mother is there</span></label>
+    <label class="opt"><input type="radio" name="age_group" value="kitten"><span>Walking, playing, eating on its own</span></label>
+    <label class="opt"><input type="radio" name="age_group" value="bigger"><span>Bigger than that, but not full size</span></label>
+    <label class="opt"><input type="radio" name="age_group" value="grown"><span>Full size, or more than 5 months</span></label>
+    <label class="opt"><input type="radio" name="age_group" value="unknown"><span>Can't make out</span></label>
+    <p class="tip" id="t-age" role="status"></p>
+    <label class="guess" id="guess-row">Any guess? It is okay if it is wrong.<input id="f-age" name="age" type="text" autocomplete="off" maxlength="60" placeholder="like 2 months"></label>
+  </fieldset>
+
+  <fieldset class="q tri" id="q-neutered" hidden>
+    <legend>Neutered?</legend>
+    <div class="chips">
+    <label class="chip"><input type="radio" name="neutered" value="yes"><span>Yes</span></label>
+    <label class="chip"><input type="radio" name="neutered" value="not_yet"><span>Not yet</span></label>
+    <label class="chip"><input type="radio" name="neutered" value="unknown"><span>Don't know</span></label>
+    </div>
+    <p class="tip" id="t-neutered" role="status"></p>
+  </fieldset>
+
+  <fieldset class="q tri" id="q-dewormed">
+    <legend>Dewormed?</legend>
+    <div class="chips">
+    <label class="chip"><input type="radio" name="dewormed" value="yes"><span>Yes</span></label>
+    <label class="chip"><input type="radio" name="dewormed" value="not_yet"><span>Not yet</span></label>
+    <label class="chip"><input type="radio" name="dewormed" value="unknown"><span>Don't know</span></label>
+    </div>
+    <p class="tip" id="t-dewormed" role="status"></p>
+  </fieldset>
+
+  <fieldset class="q tri" id="q-vaccinated">
+    <legend>Vaccinated?</legend>
+    <div class="chips">
+    <label class="chip"><input type="radio" name="vaccinated" value="yes"><span>Yes</span></label>
+    <label class="chip"><input type="radio" name="vaccinated" value="not_yet"><span>Not yet</span></label>
+    <label class="chip"><input type="radio" name="vaccinated" value="unknown"><span>Don't know</span></label>
+    </div>
+    <p class="tip" id="t-vaccinated" role="status"></p>
+  </fieldset>
+
+  <fieldset class="q tri" id="q-litter_trained">
+    <legend>Litter trained?</legend>
+    <div class="chips">
+    <label class="chip"><input type="radio" name="litter_trained" value="yes"><span>Yes</span></label>
+    <label class="chip"><input type="radio" name="litter_trained" value="not_yet"><span>Not yet</span></label>
+    <label class="chip"><input type="radio" name="litter_trained" value="unknown"><span>Don't know</span></label>
+    </div>
+    <p class="tip" id="t-litter_trained" role="status"></p>
+  </fieldset>
+
+  <div class="q" id="q-area">
+    <label for="f-area">Where is the cat?</label>
+    <span class="hint" id="h-area">Only the area. Please don't write the full address here, and don't give it to a caller till you have talked to them properly.</span>
+    <select id="f-area" name="area" aria-describedby="h-area e-area">
+        <option value="">Pick the area</option>
+        <optgroup label="Pune: Kharadi, Hadapsar side"><option>Chandan Nagar</option><option>Dhanori</option><option>Fursungi</option><option>Ghorpadi</option><option>Hadapsar</option><option>Kalyani Nagar</option><option>Kesnand</option><option>Kharadi</option><option>Koregaon Park</option><option>Lohegaon</option><option>Magarpatta</option><option>Manjri</option><option>Mundhwa</option><option>Nagar Road</option><option>Viman Nagar</option><option>Vishrantwadi</option><option>Wadgaon Sheri</option><option>Wagholi</option><option>Wanowrie</option><option>Yerwada</option></optgroup>
+        <optgroup label="Pune: Kothrud, Baner side"><option>Aundh</option><option>Balewadi</option><option>Baner</option><option>Bavdhan</option><option>Hinjewadi</option><option>Karve Nagar</option><option>Kothrud</option><option>Mahalunge</option><option>Pashan</option><option>Shivane</option><option>Sus</option><option>Warje</option></optgroup>
+        <optgroup label="Pune: Katraj, Kondhwa side"><option>Ambegaon</option><option>Bibwewadi</option><option>Dhankawadi</option><option>Dhayari</option><option>Katraj</option><option>Khadakwasla</option><option>Kondhwa</option><option>Market Yard</option><option>Mohammadwadi</option><option>NIBM</option><option>Narhe</option><option>Pisoli</option><option>Satara Road</option><option>Sinhagad Road</option><option>Undri</option></optgroup>
+        <optgroup label="Pune: the middle of the city"><option>Camp</option><option>Deccan</option><option>Dhole Patil Road</option><option>Erandwane</option><option>Khadki</option><option>Lokmanya Nagar</option><option>Peth areas</option><option>Sahakar Nagar</option><option>Shivajinagar</option><option>Swargate</option></optgroup>
+        <optgroup label="Pimpri-Chinchwad (PCMC)"><option>Bhosari</option><option>Charholi</option><option>Chikhali</option><option>Chinchwad</option><option>Dapodi / Kasarwadi</option><option>Dighi</option><option>Kalewadi</option><option>Moshi</option><option>Nigdi</option><option>Pimple Gurav</option><option>Pimple Nilakh</option><option>Pimple Saudagar</option><option>Pimpri</option><option>Punawale</option><option>Rahatani</option><option>Ravet</option><option>Sangvi</option><option>Talawade</option><option>Tathawade</option><option>Thergaon</option><option>Wakad</option></optgroup>
+        <option value="other">My area is not in this list</option>
+        <option value="outside">Outside Pune and PCMC</option>
+    </select>
+    <label class="guess" id="area-row" hidden>Which area?<input id="f-area-other" name="area_other" type="text" autocomplete="off" maxlength="60" placeholder="only the area, not the address"></label>
+    <p class="err" id="e-area" role="alert"></p>
   </div>
 
   <div class="q" id="q-contact" role="group" aria-labelledby="l-contact" aria-describedby="h-contact">
-    <span class="lab" id="l-contact">How can an adopter reach you?</span>
-    <span class="hint" id="h-contact">One of these is enough. It goes on the public post, and people will call or message you there.</span>
+    <span class="lab" id="l-contact">What contact can we put on the post?</span>
+    <span class="hint" id="h-contact">One is enough. Phone number helps more, people call or WhatsApp. Some spam calls can also come. We remove it when the cat is adopted.</span>
     <div class="pair">
       <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
       <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
     </div>
-    <label class="opt" id="tag-row" hidden><input type="checkbox" name="may_tag" value="yes"><span>You can tag me and credit my photos.</span></label>
     <p class="err" id="e-contact" role="alert"></p>
-  </div>
-
-  <div class="part"><h2>If you know it</h2><p>Leave blank what you don't know.</p></div>
-
-  <div class="q">
-    <label for="f-name">Your name</label>
-    <span class="hint" id="h-name">First name is fine. It goes on the post, beside your number.</span>
-    <input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="h-name">
+    <details class="why"><summary>Don't want to give yours?</summary><p>Give the number of a friend, or someone at home who will pick up. Just ask them first.</p></details>
+    <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
   </div>
 
   <div class="q">
-    <label for="f-area">Where is the cat?</label>
-    <span class="hint" id="h-area">Just the area, like Kothrud or Wakad. Not your address.</span>
-    <input id="f-area" name="area" type="text" autocomplete="off" maxlength="120" aria-describedby="h-area">
-  </div>
-
-  <div class="q">
-    <label for="f-age">How old is it?</label>
-    <span class="hint" id="h-age">Your best guess, like 2 months. If it is a grown cat, say grown cat.</span>
-    <input id="f-age" name="age" type="text" autocomplete="off" maxlength="120" aria-describedby="h-age">
-  </div>
-
-  <div class="q">
-    <label for="f-about">Anything else about the cat?</label>
-    <span class="hint" id="h-about">How many there are, male or female, shy or friendly, dewormed or vaccinated. "Not yet" is fine. Write in any language, like you would tell a friend.</span>
+    <label for="f-about">Tell us about it</label>
+    <span class="hint" id="h-about">How you found it, how many there are, male or female if you know, shy or friendly. Any language is fine.</span>
     <textarea id="f-about" name="about" maxlength="1500" aria-describedby="h-about"></textarea>
+    <p class="tip" id="t-about" role="status"></p>
   </div>
 
   <fieldset class="q">
-    <legend>Can you keep it until someone adopts it?</legend>
+    <legend>Can it stay with you till someone adopts?</legend>
     <span class="hint">It can take a week, it can take a month, and there may be no calls at all.</span>
     <label class="opt"><input type="radio" name="keep" value="yes"><span>Yes</span></label>
     <label class="opt"><input type="radio" name="keep" value="some_days"><span>Only for some days</span></label>
     <label class="opt"><input type="radio" name="keep" value="no"><span>No</span></label>
-    <p id="keep-help" hidden>You can still send this. Please also ask family and friends if someone can keep it for now, because we have no place to take it.</p>
+    <p id="keep-help" hidden>You can still send this. Please also ask family and friends if someone can keep it for now. That works more often than people think.</p>
   </fieldset>
 
   <div class="trap" aria-hidden="true"><label>Leave this empty<input name="trap" type="text" tabindex="-1" autocomplete="off"></label></div>
 
   <div class="q part" id="q-consent">
-    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
+    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, and tag me, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
     <p class="err" id="e-consent" role="alert"></p>
   </div>
 
@@ -176,8 +242,8 @@
 </form>
 
 <section class="done" id="done" tabindex="-1" hidden>
-  <h2>We got it. Thank you.</h2>
-  <p>A person checks every cat before it goes up. Not every cat goes up, and we can't say how soon. We don't send a reply to this form.</p>
+  <h2>We got it. Thank you for looking after this one!</h2>
+  <p>We look at every cat before it goes up. Not every cat goes up, and we can't say how soon. We are volunteers, so we don't send a reply to this form.</p>
   <p>If yours goes up, it will be on <a href="adoptable.html">the page with all our cats</a>, and people will call or message you directly.</p>
   <p>When the cat finds a home, please come back and tell us at the bottom of this page, so the calls stop.</p>
   <p><button class="btn" id="another" type="button">Send another cat</button></p>
@@ -197,7 +263,7 @@
         <legend>What happened?</legend>
         <label class="opt"><input type="radio" name="what" value="adopted"><span>The cat is adopted</span></label>
         <label class="opt"><input type="radio" name="what" value="remove"><span>Please take the post down</span></label>
-        <label class="opt"><input type="radio" name="what" value="change"><span>Something needs changing</span></label>
+        <label class="opt"><input type="radio" name="what" value="change"><span>Something changed (new number, neutered now, anything)</span></label>
         <label class="opt"><input type="radio" name="what" value="mistake"><span>Someone gave my number without asking me</span></label>
         <p class="err" id="e-what" role="alert"></p>
       </fieldset>
@@ -243,6 +309,12 @@
     off:      'This form is not switched on yet, so nothing you fill here will reach us. Please ' + IG + '.',
     closed:   'The form is closed right now, so we can\'t take a cat here. Please ' + IG + '.',
     full:     'We have as many cats as we can read today, so this one did not reach us. Everything is still here. Please try tomorrow, or ' + IG + '.',
+    stuffed:  'We have too many cats waiting to be read right now, so this one did not reach us. Please ' + IG + '.',
+    uFull:    'Too many messages came today, so this one did not reach us. Please email <a href="mailto:thecatnipclowder@gmail.com">thecatnipclowder@gmail.com</a> and we will see to it.',
+    noArea:   'Please pick the area. If yours is not there, pick "My area is not in this list".',
+    whichArea:'Please write which area.',
+    outside:  'Sorry, for now we can post only cats in Pune and PCMC. It is too far for our adopters to come. Please try an Instagram page or Facebook group from your own city.',
+    dark:     'One photo looks a little dark. A daytime photo gets more calls. You can send this one too.',
     broke:    'Something broke on our side and this did not reach us. Everything is still here. Please press the button again in a few minutes, or ' + IG + '.',
     offline:  'There is no internet right now, so nothing was sent. Everything is still here. Press the button again when the internet is back.',
     cut:      'The internet went while this was sending, so we can\'t tell if it reached us. Everything is still here. Press the button again when the internet is back. We won\'t get it twice.',
@@ -252,7 +324,7 @@
     six:      'We can take 6 photos, so we kept the first 6.',
     opening:  'Opening your photos…',
     unread:   'We couldn\'t open one of your photos. Please take a screenshot of it on your phone, and add the screenshot.',
-    noContact:'Please give a phone number or an Instagram name, so an adopter can reach you.',
+    noContact:'Please give one contact for the post, a phone number or an Instagram name. It can be a friend\'s number if they say yes.',
     phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram name.',
     insta:    'Please check this Instagram name. It can only have letters, numbers, dots and underscores.',
     consent:  'Please tick this box. We can\'t post the cat without your yes.',
@@ -261,10 +333,38 @@
     fix:      'Something above needs a look before this can go.'
   };
 
+  // The small hints. Each is a fixed line, chosen here on the phone: no AI, and nothing is sent to choose it. They only help; none stops anyone.
+  // TIPS: what was picked in a question -> the line under it. WORDS: what was typed in "Tell us about it" -> one line, the first that fits.
+  var TIPS = {
+    age: { from: 'age_group',
+      tiny_alone:  'A tiny one can\'t wait for this form, we don\'t read it every day. Keep it warm, and ask the watchman if he has seen the mother. <a href="found-kitten-pune.html">Please read this now</a>, and ' + IG + ' also.',
+      tiny_mother: 'Very good, please keep them together. They can look for a home from about 1½ months.',
+      bigger:      'At around 5 months it is time to neuter, boys and girls both.',
+      unknown:     'Most people can\'t, it is hard. We will guess from the photos.' },
+    neutered: { from: 'neutered',
+      not_yet:     'That\'s okay. We post big cats after it is done, so please try, and tell us here when it is.',
+      unknown:     'A vet can tell you quickly. We post big cats after it is done.' },
+    dewormed: { from: 'dewormed',
+      not_yet:     'That\'s okay. If you can do only one thing, do this one. Ask the vet how much to give. <a href="deworming-kittens-pune.html">How we do it</a>.',
+      unknown:     'If you found it outside, most likely not. Ask the vet how much to give. <a href="deworming-kittens-pune.html">How we do it</a>.' },
+    vaccinated: { from: 'vaccinated',
+      not_yet:     'That\'s okay, vets cost money, we know. The first one is at about 2 months, the next at about 3.' },
+    litter_trained: { from: 'litter_trained',
+      not_yet:     'Keep a tray with some sand in one corner. Ours all used it from the first day.' }
+  };
+  var WORDS = [
+    [/\b(hurt|injur\w*|bleed\w*|blood|accident|limp\w*|fractur\w*|not eating|wound\w*|maggots?)\b|जखमी|घायल|ज़ख्मी/i, 'Is it hurt or not well? Please <a href="resources.html">call for help first</a>. We can look for a home once it is better.'],
+    [/\b(just born|new ?born|eyes? (are )?(still )?closed|([1-9]|[12]\d) days? old)\b/i, 'If it is that small, it needs its mother first. <a href="found-kitten-pune.html">Please read this</a>.'],
+    [/\b(sell|selling|for sale|price|adoption fees?|adoption charges?)\b/i, 'Adoption is free here, for both sides. Please don\'t ask the adopter for money.'],
+    [/\b(persian|siamese|bengal|maine coon|british shorthair|himalayan|ragdoll|pure ?breed|pedigree)\b/i, 'We post only indie cats here. If you aren\'t sure what it is, send it, and we will see from the photos.'],
+    [/\b(flat|room|house|plot|shop) ?no\.? ?\d|\bflat \d{2,}|\b(wing|building|bldg) [a-z]?\d|\b[a-z][ -]wing\b/i, 'Please take the full address out. The area is enough.'],
+    [/\b(shifting|relocat\w*|moving (out|to|abroad|house|home|city)|leaving (pune|india|the city)|transfer(red)?)\b/i, 'Shifting? A cat can travel with you. If that isn\'t possible, ask family and friends first. That works more often than people think.']
+  ];
+
   var $ = function (id) { return document.getElementById(id); };
   var form = $('cat'), upd = $('upd');
   var photos = [];        // JPEGs as base64, in the order picked
-  var busy = false, opening = false, waitingForNet = false;
+  var busy = false, opening = false, waitingForNet = false, dark = false;
 
   function err(id, html) { $(id).innerHTML = html || ''; var q = $(id).closest('.q'); if (q) q.classList.toggle('bad', !!html); }
   function notice(html) { $('notice').hidden = !html; $('notice').firstElementChild.innerHTML = html || ''; }
@@ -274,6 +374,12 @@
     if (el.type === 'checkbox') return el.checked ? el.value : '';
     return String(el.value || '').trim();
   }
+  function tips() {
+    Object.keys(TIPS).forEach(function (k) { tip('t-' + k, TIPS[k][val(form, TIPS[k].from)]); });
+    var t = val(form, 'about'), hit = WORDS.filter(function (w) { return w[0].test(t); })[0];
+    tip('t-about', hit && hit[1]);
+  }
+  function tip(id, html) { html = html || ''; if ($(id).dataset.now !== html) { $(id).dataset.now = html; $(id).innerHTML = html; } }   // only when it changes, so a screen reader says it once
   function count(what) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'send-form/' + what, title: 'Send form: ' + what, event: true }); }
   function newId() {
     var a = new Uint8Array(12); crypto.getRandomValues(a);
@@ -304,6 +410,9 @@
             out = c.toDataURL('image/jpeg', tries[i][1]);
             if (out.length * 0.75 <= MAX_BYTES) break;
           }
+          c.width = c.height = 24; g = c.getContext('2d'); g.drawImage(img, 0, 0, 24, 24);
+          for (var px = g.getImageData(0, 0, 24, 24).data, sum = 0, k = 0; k < px.length; k += 4) sum += px[k] * 0.3 + px[k + 1] * 0.59 + px[k + 2] * 0.11;
+          if (sum / 576 < 62) dark = true;
           c.width = c.height = 1;
           if (out.indexOf('data:image/jpeg;base64,') !== 0 || out.length * 0.75 > MAX_BYTES) throw new Error('unreadable');
           resolve(out.slice(23));
@@ -319,7 +428,7 @@
       var li = document.createElement('li'), im = document.createElement('img'), b = document.createElement('button'), x = document.createElement('span');
       im.src = 'data:image/jpeg;base64,' + b64; im.alt = 'Photo ' + (i + 1);
       b.type = 'button'; b.setAttribute('aria-label', 'Remove photo ' + (i + 1)); x.textContent = '×'; b.appendChild(x);
-      b.addEventListener('click', function () { if (busy) return; photos.splice(i, 1); err('e-photos'); drawThumbs(); save(); });
+      b.addEventListener('click', function () { if (busy) return; photos.splice(i, 1); err('e-photos'); tip('t-photos'); drawThumbs(); save(); });
       li.appendChild(im); li.appendChild(b); list.appendChild(li);
     });
     $('pick-label').textContent = photos.length ? 'Add more photos' : 'Add photos';
@@ -330,7 +439,7 @@
     var files = Array.prototype.slice.call(this.files || []), msg = '';
     this.value = '';                       // so the same photo can be picked again after it is removed
     if (!files.length || opening || busy) return;
-    opening = true; $('pick-label').textContent = T.opening; err('e-photos');
+    opening = true; dark = false; $('pick-label').textContent = T.opening; err('e-photos');
     askIfOpen();
     // One at a time: a cheap phone can run out of memory opening six big photos together.
     files.reduce(function (p, f) {
@@ -338,11 +447,11 @@
         if (photos.length >= MAX_PHOTOS) { msg = msg || T.six; return; }
         return shrink(f).then(function (b64) { if (photos.indexOf(b64) < 0) photos.push(b64); }, function () { msg = T.unread; });
       });
-    }, Promise.resolve()).then(function () { opening = false; drawThumbs(); err('e-photos', msg); save(); });
+    }, Promise.resolve()).then(function () { opening = false; drawThumbs(); err('e-photos', msg); tip('t-photos', dark && T.dark); save(); });
   });
 
   // ---- a draft on this phone only, so going back or a closed page loses nothing. Cleared once the cat is sent.
-  var FIELDS = ['phone', 'instagram', 'may_tag', 'rescuer_name', 'area', 'age', 'about', 'keep', 'consent'];
+  var FIELDS = ['phone', 'instagram', 'rescuer_name', 'area', 'area_other', 'age_group', 'age', 'neutered', 'dewormed', 'vaccinated', 'litter_trained', 'about', 'keep', 'consent'];
   var draft = '';
   try { draft = sessionStorage.getItem('cat-draft') || ''; } catch (e) {}
   function read() { var o = {}; FIELDS.forEach(function (k) { o[k] = val(form, k); }); return o; }
@@ -386,7 +495,10 @@
   }); });
   var later; form.addEventListener('input', function () { showExtras(); clearTimeout(later); later = setTimeout(save, 400); });
   function showExtras() {
-    $('tag-row').hidden = !val(form, 'instagram');
+    $('area-row').hidden = val(form, 'area') !== 'other';
+    $('q-neutered').hidden = val(form, 'age_group') !== 'grown';
+    if (val(form, 'area') === 'outside') err('e-area', T.outside); else if ($('e-area').textContent === T.outside) err('e-area');
+    tips();
     $('keep-help').hidden = !/^(no|some_days)$/.test(val(form, 'keep'));
   }
 
@@ -421,7 +533,7 @@
           .then(function (r) { return r.ok && r.id ? r : { error: 'unsure' }; }, function () { return { error: navigator.onLine === false ? 'cut' : 'unsure' }; });
       });
   }
-  function why(r) { return r.error === 'cut' ? T.cut : r.error === 'unsure' ? T.unsure : r.error === 'full' ? T.full : r.error === 'closed' ? T.closed : T.broke; }
+  function why(r) { return r.error === 'cut' ? T.cut : r.error === 'unsure' ? T.unsure : r.error === 'full' ? T.full : r.error === 'stuffed' ? T.stuffed : r.error === 'closed' ? T.closed : T.broke; }
   window.addEventListener('online', function () { if (waitingForNet) { waitingForNet = false; err('e-send', T.back); } });
   window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -433,9 +545,14 @@
     if (busy || opening) return;
     var f = read(), first = null, phoneTyped = f.phone;
     function bad(box, msg, at, focus) { err(box, msg); first = first || [at, focus]; }
-    ['e-photos', 'e-contact', 'e-consent', 'e-send'].forEach(function (x) { err(x); });
-    f.phone = tenDigits(f.phone); f.instagram = igName(f.instagram); if (!f.instagram) f.may_tag = '';
+    ['e-photos', 'e-area', 'e-contact', 'e-consent', 'e-send'].forEach(function (x) { err(x); });
+    f.phone = tenDigits(f.phone); f.instagram = igName(f.instagram);
+    if (f.age_group !== 'grown') f.neutered = '';
+    var where = f.area; if (where === 'other') f.area = f.area_other; delete f.area_other;
     if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
+    if (where === 'outside') bad('e-area', T.outside, 'q-area', 'f-area');
+    else if (!where) bad('e-area', T.noArea, 'q-area', 'f-area');
+    else if (!f.area) bad('e-area', T.whichArea, 'q-area', 'f-area-other');
     if (!phoneTyped && !f.instagram) bad('e-contact', T.noContact, 'q-contact', 'f-phone');
     else if (phoneTyped && !/^[6-9]\d{9}$/.test(f.phone)) bad('e-contact', T.phone, 'q-contact', 'f-phone');
     else if (f.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(f.instagram)) bad('e-contact', T.insta, 'q-contact', 'f-instagram');
@@ -456,8 +573,8 @@
   // The next cat keeps the number, the names and the area; the rest belonged to the last one.
   $('another').addEventListener('click', function () {
     var keep = read();
-    form.reset(); photos = []; drawThumbs();
-    fill({ phone: keep.phone, instagram: keep.instagram, may_tag: keep.may_tag, rescuer_name: keep.rescuer_name, area: keep.area });
+    form.reset(); photos = []; drawThumbs(); tip('t-photos');
+    fill({ phone: keep.phone, instagram: keep.instagram, rescuer_name: keep.rescuer_name, area: keep.area, area_other: keep.area_other });
     $('done').hidden = true; form.hidden = false; goTo('q-photos', 'f-photos');
   });
 
@@ -473,7 +590,7 @@
     busy = true; $('usend').disabled = true; $('usend').textContent = 'Sending…'; $('udone').hidden = true;
     post('rescuer-updates', f, {}).then(function (r) {
       busy = false; $('usend').disabled = false; $('usend').textContent = 'Tell us';
-      if (!r.ok) return err('e-usend', why(r));
+      if (!r.ok) return err('e-usend', r.error === 'full' ? T.uFull : why(r));
       delete tries['rescuer-updates']; keepTries(); upd.reset(); $('udone').hidden = false; $('udone').focus();
     });
   });
