@@ -422,6 +422,7 @@
     noContact:'Please give one contact for the post, a phone number or an Instagram ID.',
     phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram ID.',
     insta:    'Please check this Instagram ID. It is the one at the top of your profile, like catadoption_pune. It can only have letters, numbers, dots and underscores, no spaces.',
+    fake:     'This number doesn\'t look real. If you don\'t want to give your number, that\'s okay. Leave it blank and give your Instagram ID.',
     consent:  'Please tick this box. We can\'t post the cat without your yes.',
     uContact: 'Please give the phone number or Instagram ID on the post, so we can find it.',
     uWhat:    'Please pick one.',
@@ -661,6 +662,7 @@
     if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
     if (!phoneTyped && !f.instagram) bad('e-contact', T.noContact, 'q-contact', 'f-phone');
     else if (phoneTyped && !/^[6-9]\d{9}$/.test(f.phone)) bad('e-contact', T.phone, 'q-contact', 'f-phone');
+    else if (/^(\d)\1{9}$|^9876543210$/.test(f.phone)) bad('e-contact', T.fake, 'q-contact', 'f-phone');
     else if (f.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(f.instagram)) bad('e-contact', T.insta, 'q-contact', 'f-instagram');
     if (f.consent !== 'yes') bad('e-consent', T.consent, 'q-consent', null);
     if (first) { err('e-send', T.fix); return goTo(first[0], first[1]); }
