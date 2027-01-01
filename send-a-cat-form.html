@@ -33,35 +33,64 @@
 </script>
 <style>
 /* Form controls for this page only, built from the site's own variables. */
-.send-form{display:grid;grid-template-columns:minmax(0,1fr);gap:1.9rem;}
+.send-form{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;}
+.prose{padding-top:1.5rem;}
 [hidden]{display:none!important;}
 .q{display:grid;grid-template-columns:minmax(0,1fr);gap:0.45rem;min-width:0;border:0;}
-.q>label:not(.opt),.q>legend,.q>.lab{font-family:var(--font-head);font-weight:700;font-size:var(--s1);line-height:1.3;}
+.q>.lab,.q>legend,.q>label.lab{font-family:var(--font-head);font-weight:700;font-size:var(--s1);line-height:1.3;}
 .q>legend{padding:0;margin-bottom:0.45rem;}
 .q .hint{font-size:1rem;line-height:1.5;}
-.q input[type=text],.q input[type=tel],.q textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
-.q textarea{min-height:8.5rem;resize:vertical;line-height:1.5;}
+.q input[type=text],.q input[type=tel],.q textarea,.q select{width:100%;font:400 1.0625rem/1.4 var(--font-body);color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
+.q textarea{min-height:7rem;resize:vertical;line-height:1.5;}
 .q ::placeholder{color:rgba(20,17,24,0.6);}
-.q .pair{display:grid;gap:0.9rem;margin-top:0.3rem;}
-.q .pair label{display:grid;gap:0.3rem;font-weight:600;}
+.q select{appearance:none;-webkit-appearance:none;padding-right:2.6rem;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23141118' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 1rem center;}
+.q .pair{display:grid;gap:0.7rem;margin-top:0.3rem;}
+.q .pair label,.q .guess{display:grid;gap:0.3rem;font:600 1.0625rem/1.4 var(--font-body);}
+.q .guess{margin-top:0.5rem;}
 @media(min-width:620px){.q .pair{grid-template-columns:1fr 1fr;}}
-.q select{width:100%;font:inherit;color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
-.q .guess{display:grid;gap:0.3rem;font:600 1.0625rem/1.4 var(--font-body);margin-top:0.5rem;}
-.chips{display:flex;flex-wrap:wrap;gap:0.6rem;}
-.chip{position:relative;cursor:pointer;}
-.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
-.chip span{display:grid;place-items:center;min-height:48px;padding:0.5rem 1.05rem;border:var(--edge);border-radius:999px;background:var(--white);font-weight:600;line-height:1.2;}
-.chip input:checked+span{background:var(--yellow);}
-.chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px;}
-.tip{background:var(--sky);border-radius:var(--r-sm);padding:0.7rem 0.9rem;line-height:1.5;margin:0.3rem 0 0;}
+/* A numbered part: a coloured heading over a white box. Yellow is kept for an answer that is picked, pale yellow for a button. */
+.card{border:var(--edge);border-radius:18px;overflow:hidden;background:var(--white);}
+.prose .card h2{display:flex;align-items:center;gap:0.7rem;margin:0;padding:0.75rem 1rem;font-size:1.4rem;line-height:1.2;border-bottom:var(--edge);background:var(--c);}
+.card h2 i{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--white);border:var(--edge);display:grid;place-items:center;font:600 1.1rem/1 var(--font-body);}
+.card--sky{--c:var(--sky);}.card--peri{--c:var(--peri);}.card--sage{--c:var(--sage);}
+.in{padding:1rem 0.9rem 1.1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;}
+.box{border:var(--edge);border-radius:var(--r);padding:1rem;background:var(--white);}
+.prose .hurt{margin:0;font-weight:600;line-height:1.5;}
+/* Two to five short answers in one row, joined. */
+.seg{display:grid;grid-template-columns:0.8fr 1fr 1.25fr;border:var(--edge);border-radius:12px;overflow:hidden;background:var(--white);}
+.seg--stay{grid-template-columns:0.7fr 1.7fr 0.7fr;}
+.seg--many{grid-template-columns:repeat(5,1fr);}
+.seg label{position:relative;cursor:pointer;display:grid;}
+.seg label+label{border-left:var(--edge);}
+.seg input,.size input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
+.seg span{display:grid;place-items:center;min-height:50px;padding:0.3rem 0.2rem;font-weight:600;line-height:1.15;text-align:center;}
+.seg input:checked+span,.size input:checked+.row{background:var(--yellow);}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-5px;}
+/* The sizes: a picture and the words. order puts the hint right under the one that was picked. */
+.sizes{display:grid;grid-template-columns:minmax(0,1fr);gap:0.55rem;}
+.size{position:relative;display:block;cursor:pointer;}
+.size .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0.85rem;align-items:center;min-height:88px;border:var(--edge);border-radius:12px;padding:3px 8px 3px 3px;font-weight:600;line-height:1.25;background:var(--white);}
+.size .pic{width:96px;height:80px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--white);}
+.size .pic img,.size .pic svg{display:block;width:100%;height:100%;object-fit:cover;}
+.size .pic b{font:700 2.2rem/1 var(--font-head);}
+.size small{display:block;font:400 1rem/1.35 var(--font-body);margin-top:0.1rem;}
+.size input:focus-visible+.row{outline:3px solid var(--ink);outline-offset:3px;}
+.tip{background:var(--sky);border-radius:12px;padding:0.7rem 0.9rem;line-height:1.5;}
 .prose .tip{margin:0.3rem 0 0;}
+.prose .sizes .tip{margin:0;}
+.tip.now{background:var(--ink);color:var(--white);}
+.prose .tip.now a{color:var(--butter);}
+.prose .tip.now a:hover{background:none;}
 .tip:empty{display:none;}
-.prose .family{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0.9rem;align-items:center;margin:0.3rem 0 0.4rem;}
-.family img{width:132px;height:99px;object-fit:cover;border-radius:var(--r-sm);}
-.prose .family figcaption{margin:0;color:var(--ink);font-size:1rem;line-height:1.5;}
+.prose .do{list-style:none;display:grid;gap:0.3rem;margin:0;font-weight:600;}
+.prose .do li{position:relative;margin:0;padding-left:1.7rem;line-height:1.45;}
+.do li::before{content:"✓";position:absolute;left:0;font-weight:700;}
+.family{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0.9rem;align-items:center;}
+.family img{display:block;width:120px;height:90px;object-fit:cover;border-radius:10px;}
+.prose .family p{margin:0;line-height:1.45;}
 .opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.65rem 0;line-height:1.5;cursor:pointer;}
 .opt input{flex:none;width:1.5rem;height:1.5rem;margin:0.05rem 0 0;accent-color:var(--ink);}
-.pick{position:relative;justify-self:start;cursor:pointer;}
+.prose .pick{position:relative;cursor:pointer;margin:0.3rem 0 0;}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;}
 .pick:focus-within{outline:3px solid var(--ink);outline-offset:3px;}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0.7rem;list-style:none;max-width:26rem;}
@@ -71,15 +100,16 @@
 .thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border:var(--edge);border-radius:var(--r-sm);background:var(--paper);}
 .thumbs button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;}
 .thumbs button span{width:28px;height:28px;border-radius:50%;background:var(--white);border:var(--edge);display:grid;place-items:center;font:600 1rem/1 var(--font-body);color:var(--ink);}
-.err{font-weight:600;background:var(--butter);border-left:5px solid var(--ink);padding:0.5rem 0.75rem;line-height:1.45;}
+/* A warning is bold words beside an exclamation mark, with no box: a box here means something to fill, and a colour means a hint or a button. */
+.err{position:relative;font-weight:600;padding:0.3rem 0 0.3rem 2.1rem;line-height:1.45;}
+.prose .err{margin:0.3rem 0 0;}
+.err::before{content:"!";position:absolute;left:0;top:0.3rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font:700 1.05rem/1 var(--font-body);}
 .err:empty{display:none;}
-.bad input[type=text],.bad input[type=tel],.bad select{border-width:3px;}
-.part{border-top:1.5px dashed var(--dash);padding-top:1.6rem;}
-.prose .part h2{font-size:var(--s2);margin:0 0 0.2rem;}
-.prose .part p{margin:0;}
-.note{border:var(--edge);border-radius:var(--r);background:var(--butter);padding:1rem 1.1rem;margin-bottom:1.6rem;}
+.bad>input[type=text],.bad>.pair input,.bad>select{border-width:3px;}
+.consent .opt{padding:0;}
+.note{border:3px solid var(--ink);border-radius:var(--r);background:var(--white);padding:1rem 1.1rem;margin-bottom:1.6rem;}
 .prose .note p{margin:0;}
-.prose .send-row .btn{margin:0;width:100%;max-width:22rem;}
+.prose .send-row .btn{margin:0;width:100%;}
 .btn[disabled]{opacity:0.65;cursor:progress;}
 .send-row{display:grid;gap:0.9rem;}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
@@ -107,7 +137,8 @@
 <section class="page-hero page-hero--sage page-hero--compact" style="--col:42rem">
   <p class="crumb"><a href="./">Home</a> › <a href="send-a-cat.html">Send us a cat</a> › The form</p>
   <h1>Have a cat that needs a home? <span class="hl">Tell us here.</span></h1>
-  <p class="sub">For indie cats in Pune and PCMC. It is free. Tell us about the cat like you would tell a friend, and "don't know" is a fine answer too.</p>
+  <p class="sub">Tell us about the cat like you would tell a friend. "Don't know" is a fine answer too.</p>
+  <span class="badge">Free, always · Pune &amp; PCMC · Indies only</span>
 </section>
 
 <main class="prose">
@@ -116,76 +147,132 @@
 
 <div class="note" id="notice" role="status" hidden><p></p></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="wob2" x="-14%" y="-14%" width="128%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.021" numOctaves="3" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
 <form class="send-form" id="cat" novalidate>
 
-  <p style="margin:0">The kitten stays at your place till someone adopts. We have no shelter, only a page. Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
+  <p class="box hurt">Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
 
+  <div class="box"><fieldset class="q" id="q-keep">
+    <legend>Can it stay with you till someone adopts?</legend>
+    <span class="hint">We have no shelter, only a page. It can take a week, it can take a month, and there may be no calls at all.</span>
+    <div class="seg seg--stay">
+      <label><input type="radio" name="keep" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="keep" value="some_days"><span>Only for some days</span></label>
+      <label><input type="radio" name="keep" value="no"><span>No</span></label>
+    </div>
+    <p class="tip" id="keep-help" role="status" hidden>I'm sorry, we may not be able to post. It can take a week, it can take a month. That's how it is in Pune. You might consider finding an NGO or a shelter instead. We are a noticeboard run by volunteers.</p>
+  </fieldset></div>
+
+  <section class="card card--sky" aria-labelledby="p1"><h2 id="p1"><i>1</i>Photos</h2><div class="in">
   <div class="q" id="q-photos">
-    <span class="lab" id="l-photos">Photos</span>
-    <span class="hint" id="h-photos">Up to 6. In the daytime, inside the house, no flash. Won't sit still? Wait till it falls asleep. A big cat gets its own form.</span>
-    <figure class="family"><img src="assets/webp/adopt-card-kittens-red-bed-640.webp" alt="Four kittens from one family, together on a red bed" width="640" height="427"><figcaption>Brothers and sisters can come together.</figcaption></figure>
+    <ul class="do" id="h-photos"><li>In the daytime, no flash</li><li>Inside the house</li><li>Won't sit still? Wait till it falls asleep.</li></ul>
     <ul class="thumbs" id="thumbs"></ul>
-    <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="l-photos pick-label" aria-describedby="h-photos e-photos"></span>
+    <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="p1 pick-label" aria-describedby="h-photos up-to e-photos"></span>
+    <span class="hint" id="up-to">Up to 6.</span>
     <p class="err" id="e-photos" role="alert"></p>
     <p class="tip" id="t-photos" role="status"></p>
   </div>
+  <div class="family"><img src="assets/webp/adopt-card-kittens-red-bed-640.webp" alt="Four kittens from one family, together on a red bed" width="640" height="427"><p><strong>Brothers and sisters can come together.</strong> A big cat gets its own form.</p></div>
+  <fieldset class="q" id="q-how_many">
+    <legend>How many are there?</legend>
+    <div class="seg seg--many">
+      <label><input type="radio" name="how_many" value="1"><span>1</span></label>
+      <label><input type="radio" name="how_many" value="2"><span>2</span></label>
+      <label><input type="radio" name="how_many" value="3"><span>3</span></label>
+      <label><input type="radio" name="how_many" value="4"><span>4</span></label>
+      <label><input type="radio" name="how_many" value="5+"><span>5+</span></label>
+    </div>
+  </fieldset>
+  </div></section>
 
-  <fieldset class="q" id="q-age">
-    <legend>How big is it?</legend>
+  <section class="card card--peri" aria-labelledby="p2"><h2 id="p2"><i>2</i>How big is it?</h2><div class="in">
+  <fieldset class="q" id="q-age" aria-labelledby="p2">
     <span class="hint">Go by what it can do. <a href="found-kitten-pune.html">More on telling the age</a>.</span>
-    <label class="opt"><input type="radio" name="age_group" value="tiny_alone"><span>Tiny, and no mother around. Eyes closed, or can't walk properly</span></label>
-    <label class="opt"><input type="radio" name="age_group" value="tiny_mother"><span>Tiny, and its mother is there</span></label>
-    <label class="opt"><input type="radio" name="age_group" value="kitten"><span>Walking, playing, eating on its own</span></label>
-    <label class="opt"><input type="radio" name="age_group" value="bigger"><span>Bigger than that, but not full size</span></label>
-    <label class="opt"><input type="radio" name="age_group" value="grown"><span>Full size, or more than 5 months</span></label>
-    <label class="opt"><input type="radio" name="age_group" value="unknown"><span>Can't make out</span></label>
-    <p class="tip" id="t-age" role="status"></p>
+    <div class="sizes">
+      <label class="size" style="order:1"><input type="radio" name="age_group" value="tiny_alone"><span class="row"><span class="pic"><svg viewBox="8 46 222 116" aria-hidden="true" focusable="false">
+        <ellipse cx="194" cy="134" rx="36" ry="26" fill="var(--sky)"/>
+        <g filter="url(#wob)" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+          <path d="M12 152h214"/>
+          <path d="M172 120l1-15 13 9"/><path d="M200 120l-1-15-13 9"/><circle cx="186" cy="127" r="18"/>
+          <path d="M176 127c2 3 5 3 7 0M189 127c2 3 5 3 7 0" stroke-width="4.4"/>
+          <path d="M202 136c14 1 22 7 22 16h-50"/>
+        </g>
+        <g filter="url(#wob2)" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" stroke-dasharray="1 10" opacity=".75">
+          <path d="M22 152c-4-36 20-58 58-58 20 0 34 7 44 19"/><path d="M128 134c-3 9-3 13-1 18"/>
+          <g transform="rotate(-14 140 104)"><path d="M122 90V66l18 14"/><path d="M158 90V66l-18 14"/><circle cx="140" cy="104" r="28"/></g>
+        </g>
+        <text x="74" y="140" font-family="Kalam, cursive" font-weight="700" font-size="50" fill="var(--ink)" text-anchor="middle">?</text>
+      </svg></span><span>Tiny, and no mother around<small>Eyes closed, or can't walk properly</small></span></span></label>
+      <label class="size" style="order:3"><input type="radio" name="age_group" value="tiny_mother"><span class="row"><span class="pic"><svg viewBox="8 46 222 116" aria-hidden="true" focusable="false">
+        <path d="M20 152c-8-40 22-64 62-64 32 0 56 18 60 44 1 8-1 14-3 18-40 8-84 8-119 2z" fill="var(--peri)" opacity=".4" transform="rotate(-1 82 122)"/>
+        <ellipse cx="194" cy="134" rx="36" ry="26" fill="var(--butter)"/>
+        <g filter="url(#wob)" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+          <path d="M12 152h214"/>
+          <path d="M22 152c-4-36 20-58 58-58 20 0 34 7 44 19"/><path d="M128 134c-3 9-3 13-1 18"/>
+          <g transform="rotate(-14 140 104)"><path d="M122 90V66l18 14"/><path d="M158 90V66l-18 14"/><circle cx="140" cy="104" r="28"/><path d="M126 101c4-5 10-5 14 0M148 101c4-5 10-5 14 0" stroke-width="5"/><path d="M143 116l-4 4h8z" stroke-width="4.4"/></g>
+          <path d="M34 151c16-3 30-14 30-30" stroke-width="5"/>
+          <path d="M172 120l1-15 13 9"/><path d="M200 120l-1-15-13 9"/><circle cx="186" cy="127" r="18"/>
+          <path d="M176 127c2 3 5 3 7 0M189 127c2 3 5 3 7 0" stroke-width="4.4"/>
+          <path d="M202 136c14 1 22 7 22 16h-50"/>
+        </g>
+      </svg></span><span>Tiny, and its mother is there</span></span></label>
+      <label class="size" style="order:5"><input type="radio" name="age_group" value="kitten"><span class="row"><span class="pic"><img src="assets/webp/form-size-walking.webp" alt="" width="288" height="240" loading="lazy"></span><span>Walking, playing, eating on its own</span></span></label>
+      <label class="size" style="order:7"><input type="radio" name="age_group" value="bigger"><span class="row"><span class="pic"><img src="assets/webp/form-size-bigger.webp" alt="" width="288" height="240" loading="lazy"></span><span>Bigger than that, but not full size</span></span></label>
+      <label class="size" style="order:9"><input type="radio" name="age_group" value="grown"><span class="row"><span class="pic"><img src="assets/webp/form-size-full.webp" alt="" width="288" height="240" loading="lazy"></span><span>Full size, or more than 5 months</span></span></label>
+      <label class="size" style="order:11"><input type="radio" name="age_group" value="unknown"><span class="row"><span class="pic"><b aria-hidden="true">?</b></span><span>Can't make out</span></span></label>
+      <p class="tip" id="t-age" role="status"></p>
+    </div>
     <label class="guess" id="guess-row">Any guess? It is okay if it is wrong.<input id="f-age" name="age" type="text" autocomplete="off" maxlength="60" placeholder="like 2 months"></label>
   </fieldset>
+  </div></section>
 
-  <fieldset class="q tri" id="q-neutered" hidden>
+  <section class="card card--sage" aria-labelledby="p3"><h2 id="p3"><i>3</i>Small things that help a lot</h2><div class="in">
+  <fieldset class="q" id="q-neutered" hidden>
     <legend>Neutered?</legend>
-    <div class="chips">
-    <label class="chip"><input type="radio" name="neutered" value="yes"><span>Yes</span></label>
-    <label class="chip"><input type="radio" name="neutered" value="not_yet"><span>Not yet</span></label>
-    <label class="chip"><input type="radio" name="neutered" value="unknown"><span>Don't know</span></label>
+    <div class="seg">
+      <label><input type="radio" name="neutered" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="neutered" value="not_yet"><span>Not yet</span></label>
+      <label><input type="radio" name="neutered" value="unknown"><span>Don't know</span></label>
     </div>
     <p class="tip" id="t-neutered" role="status"></p>
   </fieldset>
-
-  <fieldset class="q tri" id="q-dewormed">
+  <fieldset class="q" id="q-dewormed">
     <legend>Dewormed?</legend>
-    <div class="chips">
-    <label class="chip"><input type="radio" name="dewormed" value="yes"><span>Yes</span></label>
-    <label class="chip"><input type="radio" name="dewormed" value="not_yet"><span>Not yet</span></label>
-    <label class="chip"><input type="radio" name="dewormed" value="unknown"><span>Don't know</span></label>
+    <div class="seg">
+      <label><input type="radio" name="dewormed" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="dewormed" value="not_yet"><span>Not yet</span></label>
+      <label><input type="radio" name="dewormed" value="unknown"><span>Don't know</span></label>
     </div>
     <p class="tip" id="t-dewormed" role="status"></p>
   </fieldset>
-
-  <fieldset class="q tri" id="q-vaccinated">
+  <fieldset class="q" id="q-vaccinated">
     <legend>Vaccinated?</legend>
-    <div class="chips">
-    <label class="chip"><input type="radio" name="vaccinated" value="yes"><span>Yes</span></label>
-    <label class="chip"><input type="radio" name="vaccinated" value="not_yet"><span>Not yet</span></label>
-    <label class="chip"><input type="radio" name="vaccinated" value="unknown"><span>Don't know</span></label>
+    <div class="seg">
+      <label><input type="radio" name="vaccinated" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="vaccinated" value="not_yet"><span>Not yet</span></label>
+      <label><input type="radio" name="vaccinated" value="unknown"><span>Don't know</span></label>
     </div>
     <p class="tip" id="t-vaccinated" role="status"></p>
   </fieldset>
-
-  <fieldset class="q tri" id="q-litter_trained">
+  <fieldset class="q" id="q-litter_trained">
     <legend>House/litter trained?</legend>
-    <div class="chips">
-    <label class="chip"><input type="radio" name="litter_trained" value="yes"><span>Yes</span></label>
-    <label class="chip"><input type="radio" name="litter_trained" value="not_yet"><span>Not yet</span></label>
-    <label class="chip"><input type="radio" name="litter_trained" value="unknown"><span>Don't know</span></label>
+    <div class="seg">
+      <label><input type="radio" name="litter_trained" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="litter_trained" value="not_yet"><span>Not yet</span></label>
+      <label><input type="radio" name="litter_trained" value="unknown"><span>Don't know</span></label>
     </div>
     <p class="tip" id="t-litter_trained" role="status"></p>
   </fieldset>
+  </div></section>
 
+  <section class="card card--sky" aria-labelledby="p4"><h2 id="p4"><i>4</i>Area and contact</h2><div class="in">
   <div class="q" id="q-area">
-    <label for="f-area">Where is the cat?</label>
-    <span class="hint" id="h-area">Only the area. Please don't write the full address here, and don't give it to a caller till you have talked to them properly.</span>
+    <label class="lab" for="f-area">Where is the cat?</label>
+    <span class="hint" id="h-area">Only the area. Please don't write the full address here. Talk first, full address later.</span>
     <select id="f-area" name="area" aria-describedby="h-area e-area">
         <option value="">Pick the area</option>
         <optgroup label="Pune: Kharadi, Hadapsar side"><option>Chandan Nagar</option><option>Dhanori</option><option>Fursungi</option><option>Ghorpadi</option><option>Hadapsar</option><option>Kalyani Nagar</option><option>Kesnand</option><option>Kharadi</option><option>Koregaon Park</option><option>Lohegaon</option><option>Magarpatta</option><option>Manjri</option><option>Mundhwa</option><option>Nagar Road</option><option>Viman Nagar</option><option>Vishrantwadi</option><option>Wadgaon Sheri</option><option>Wagholi</option><option>Wanowrie</option><option>Yerwada</option></optgroup>
@@ -199,38 +286,28 @@
     <label class="guess" id="area-row" hidden>Which area?<input id="f-area-other" name="area_other" type="text" autocomplete="off" maxlength="60" placeholder="only the area, not the address"></label>
     <p class="err" id="e-area" role="alert"></p>
   </div>
-
   <div class="q" id="q-contact" role="group" aria-labelledby="l-contact" aria-describedby="h-contact">
     <span class="lab" id="l-contact">What contact can we put on the post?</span>
     <span class="hint" id="h-contact">One is enough. Phone number helps more, people call or WhatsApp. Some spam calls can also come. We remove it when the cat is adopted.</span>
     <div class="pair">
       <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
-      <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
+      <label>Or Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
     </div>
     <p class="err" id="e-contact" role="alert"></p>
     <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
   </div>
-
   <div class="q">
-    <label for="f-about">Tell us about it</label>
-    <span class="hint" id="h-about">How you found it, how many there are, shy or friendly. Any language is fine.</span>
+    <label class="lab" for="f-about">Tell us about it</label>
+    <span class="hint" id="h-about">How you found it, shy or friendly. Any language is fine.</span>
     <textarea id="f-about" name="about" maxlength="1500" aria-describedby="h-about"></textarea>
     <p class="tip" id="t-about" role="status"></p>
   </div>
-
-  <fieldset class="q">
-    <legend>Can it stay with you till someone adopts?</legend>
-    <span class="hint">It can take a week, it can take a month, and there may be no calls at all.</span>
-    <label class="opt"><input type="radio" name="keep" value="yes"><span>Yes</span></label>
-    <label class="opt"><input type="radio" name="keep" value="some_days"><span>Only for some days</span></label>
-    <label class="opt"><input type="radio" name="keep" value="no"><span>No</span></label>
-    <p class="tip" id="keep-help" role="status" hidden>I'm sorry, we may not be able to post. It can take a week, it can take a month. That's how it is in Pune. You might consider finding an NGO or a shelter instead. We are a noticeboard run by volunteers.</p>
-  </fieldset>
+  </div></section>
 
   <div class="trap" aria-hidden="true"><label>Leave this empty<input name="trap" type="text" tabindex="-1" autocomplete="off"></label></div>
 
-  <div class="q part" id="q-consent">
-    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
+  <div class="q box consent" id="q-consent">
+    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span><strong>You can post these photos and this contact</strong> on your website, Instagram, Facebook and YouTube, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
     <p class="err" id="e-consent" role="alert"></p>
   </div>
 
@@ -256,7 +333,7 @@
     <form class="send-form" id="upd" novalidate>
       <p style="margin:0">Tell us here when the cat is adopted, or when you want something changed or taken down.</p>
       <div class="q" id="q-ucontact">
-        <label for="u-contact">The phone number or Instagram name on the post</label>
+        <label class="lab" for="u-contact">The phone number or Instagram name on the post</label>
         <input id="u-contact" name="contact" type="text" autocomplete="off" autocapitalize="none" maxlength="60" aria-describedby="e-ucontact">
         <p class="err" id="e-ucontact" role="alert"></p>
       </div>
@@ -269,7 +346,7 @@
         <p class="err" id="e-what" role="alert"></p>
       </fieldset>
       <div class="q">
-        <label for="u-details">Which cat, and anything else</label>
+        <label class="lab" for="u-details">Which cat, and anything else</label>
         <textarea id="u-details" name="details" maxlength="600" style="min-height:5.5rem"></textarea>
       </div>
       <div class="send-row">
@@ -346,8 +423,8 @@
       not_yet:     'That\'s okay. We post big cats after it is done, so please try, and tell us here when it is.',
       unknown:     'A vet can tell you quickly. We post big cats after it is done.' },
     dewormed: { from: 'dewormed',
-      not_yet:     'That\'s okay. If you can do only one thing, do this one. Commonly available liquid medication says 1 ml/kg. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.',
-      unknown:     'If you found it outside, most likely not. Commonly available liquid medication says 1 ml/kg. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.' },
+      not_yet:     'That\'s okay. If you can do only one thing, do this one. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.',
+      unknown:     'If you found it outside, most likely not. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.' },
     vaccinated: { from: 'vaccinated',
       not_yet:     'That\'s okay, vets cost money, we know. The first one is at about 2 months, the next at about 3.' },
     litter_trained: { from: 'litter_trained',
@@ -377,6 +454,8 @@
   }
   function tips() {
     Object.keys(TIPS).forEach(function (k) { tip('t-' + k, TIPS[k][val(form, TIPS[k].from)]); });
+    var size = form.querySelector('[name=age_group]:checked'), at = $('t-age');       // right under the size that was picked
+    at.style.order = size ? +size.parentNode.style.order + 1 : 99; at.classList.toggle('now', !!size && size.value === 'tiny_alone');
     var t = val(form, 'about'), hit = WORDS.filter(function (w) { return w[0].test(t); })[0];
     tip('t-about', hit && hit[1]);
   }
@@ -452,7 +531,7 @@
   });
 
   // ---- a draft on this phone only, so going back or a closed page loses nothing. Cleared once the cat is sent.
-  var FIELDS = ['phone', 'instagram', 'rescuer_name', 'area', 'area_other', 'age_group', 'age', 'neutered', 'dewormed', 'vaccinated', 'litter_trained', 'about', 'keep', 'consent'];
+  var FIELDS = ['phone', 'instagram', 'rescuer_name', 'area', 'area_other', 'age_group', 'age', 'how_many', 'neutered', 'dewormed', 'vaccinated', 'litter_trained', 'about', 'keep', 'consent'];
   var draft = '';
   try { draft = sessionStorage.getItem('cat-draft') || ''; } catch (e) {}
   function read() { var o = {}; FIELDS.forEach(function (k) { o[k] = val(form, k); }); return o; }
