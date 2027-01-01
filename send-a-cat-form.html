@@ -41,7 +41,7 @@
 .q>legend{padding:0;margin-bottom:0.45rem;}
 .q .hint{font-size:1rem;line-height:1.5;}
 .q input[type=text],.q input[type=tel],.q textarea,.q select{width:100%;font:400 1.0625rem/1.4 var(--font-body);color:var(--ink);background:var(--white);border:var(--edge);border-radius:var(--r-sm);padding:0.75rem 0.8rem;min-height:52px;}
-.q textarea{min-height:7rem;resize:vertical;line-height:1.5;}
+.q textarea{min-height:6.5rem;resize:vertical;line-height:1.5;}
 .q ::placeholder{color:rgba(20,17,24,0.6);}
 .q select{appearance:none;-webkit-appearance:none;padding-right:2.6rem;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23141118' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 1rem center;}
 .q .pair{display:grid;gap:0.7rem;margin-top:0.3rem;}
@@ -55,11 +55,14 @@
 .card--sky{--c:var(--sky);}.card--peri{--c:var(--peri);}.card--sage{--c:var(--sage);}
 .in{padding:1rem 0.9rem 1.1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;}
 .box{border:var(--edge);border-radius:var(--r);padding:1rem;background:var(--white);}
+.first{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;}
+.prose .q p.hint{margin:0.35rem 0 0;}
 .prose .hurt{margin:0;font-weight:600;line-height:1.5;}
 /* Two to five short answers in one row, joined. */
 .seg{display:grid;grid-template-columns:0.8fr 1fr 1.25fr;border:var(--edge);border-radius:12px;overflow:hidden;background:var(--white);}
 .seg--stay{grid-template-columns:0.7fr 1.7fr 0.7fr;}
 .seg--many{grid-template-columns:repeat(5,1fr);}
+.seg--doses{grid-template-columns:1fr 1fr 1fr 2fr;}
 .seg label{position:relative;cursor:pointer;display:grid;}
 .seg label+label{border-left:var(--edge);}
 .seg input,.size input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
@@ -67,10 +70,10 @@
 .seg input:checked+span,.size input:checked+.row{background:var(--yellow);}
 .seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-5px;}
 /* The sizes: a picture and the words. order puts the hint right under the one that was picked. */
-.sizes{display:grid;grid-template-columns:minmax(0,1fr);gap:0.55rem;}
+.sizes{display:grid;grid-template-columns:minmax(0,1fr);gap:0.45rem;}
 .size{position:relative;display:block;cursor:pointer;}
-.size .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0.85rem;align-items:center;min-height:88px;border:var(--edge);border-radius:12px;padding:3px 8px 3px 3px;font-weight:600;line-height:1.25;background:var(--white);}
-.size .pic{width:96px;height:80px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--white);}
+.size .row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0.8rem;align-items:center;min-height:72px;border:var(--edge);border-radius:12px;padding:3px 8px 3px 3px;font-weight:600;line-height:1.25;background:var(--white);}
+.size .pic{width:84px;height:66px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--white);}
 .size .pic img,.size .pic svg{display:block;width:100%;height:100%;object-fit:cover;}
 .size .pic b{font:700 2.2rem/1 var(--font-head);}
 .size small{display:block;font:400 1rem/1.35 var(--font-body);margin-top:0.1rem;}
@@ -156,7 +159,7 @@
 
   <p class="box hurt">Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
 
-  <div class="box"><fieldset class="q" id="q-keep">
+  <div class="box first"><fieldset class="q" id="q-keep">
     <legend>Can it stay with you till someone adopts?</legend>
     <span class="hint">We have no shelter, only a page. It can take a week, it can take a month, and there may be no calls at all.</span>
     <div class="seg seg--stay">
@@ -165,14 +168,30 @@
       <label><input type="radio" name="keep" value="no"><span>No</span></label>
     </div>
     <p class="tip" id="keep-help" role="status" hidden>I'm sorry, we may not be able to post. It can take a week, it can take a month. That's how it is in Pune. You might consider finding an NGO or a shelter instead. We are a noticeboard run by volunteers.</p>
-  </fieldset></div>
+  </fieldset>
+  <div class="q" id="q-area">
+    <label class="lab" for="f-area">Where is the cat?</label>
+    <span class="hint" id="h-area">Only the area. Please <strong>don't</strong> write your full address, we don't need it. (When adopters call you: talk first, full address later.)</span>
+    <select id="f-area" name="area" aria-describedby="h-area e-area">
+        <option value="">Pick the area</option>
+        <optgroup label="Pune: Kharadi, Hadapsar side"><option>Chandan Nagar</option><option>Dhanori</option><option>Fursungi</option><option>Ghorpadi</option><option>Hadapsar</option><option>Kalyani Nagar</option><option>Kesnand</option><option>Kharadi</option><option>Koregaon Park</option><option>Lohegaon</option><option>Magarpatta</option><option>Manjri</option><option>Mundhwa</option><option>Nagar Road</option><option>Viman Nagar</option><option>Vishrantwadi</option><option>Wadgaon Sheri</option><option>Wagholi</option><option>Wanowrie</option><option>Yerwada</option></optgroup>
+        <optgroup label="Pune: Kothrud, Baner side"><option>Aundh</option><option>Balewadi</option><option>Baner</option><option>Bavdhan</option><option>Hinjewadi</option><option>Karve Nagar</option><option>Kothrud</option><option>Mahalunge</option><option>Pashan</option><option>Shivane</option><option>Sus</option><option>Warje</option></optgroup>
+        <optgroup label="Pune: Katraj, Kondhwa side"><option>Ambegaon</option><option>Bibwewadi</option><option>Dhankawadi</option><option>Dhayari</option><option>Katraj</option><option>Khadakwasla</option><option>Kondhwa</option><option>Market Yard</option><option>Mohammadwadi</option><option>NIBM</option><option>Narhe</option><option>Pisoli</option><option>Satara Road</option><option>Sinhagad Road</option><option>Undri</option></optgroup>
+        <optgroup label="Pune: the middle of the city"><option>Camp</option><option>Deccan</option><option>Dhole Patil Road</option><option>Erandwane</option><option>Khadki</option><option>Lokmanya Nagar</option><option>Peth areas</option><option>Sahakar Nagar</option><option>Shivajinagar</option><option>Swargate</option></optgroup>
+        <optgroup label="Pimpri-Chinchwad (PCMC)"><option>Bhosari</option><option>Charholi</option><option>Chikhali</option><option>Chinchwad</option><option>Dapodi / Kasarwadi</option><option>Dighi</option><option>Kalewadi</option><option>Moshi</option><option>Nigdi</option><option>Pimple Gurav</option><option>Pimple Nilakh</option><option>Pimple Saudagar</option><option>Pimpri</option><option>Punawale</option><option>Rahatani</option><option>Ravet</option><option>Sangvi</option><option>Talawade</option><option>Tathawade</option><option>Thergaon</option><option>Wakad</option></optgroup>
+        <option value="other">My area is not in this list</option>
+        <option value="outside">Outside Pune and PCMC</option>
+    </select>
+    <label class="guess" id="area-row" hidden>Which area?<input id="f-area-other" name="area_other" type="text" autocomplete="off" maxlength="60" placeholder="only the area, not the address"></label>
+    <p class="err" id="e-area" role="alert"></p>
+  </div>
+  </div>
 
   <section class="card card--sky" aria-labelledby="p1"><h2 id="p1"><i>1</i>Photos</h2><div class="in">
   <div class="q" id="q-photos">
     <ul class="do" id="h-photos"><li>In the daytime, no flash</li><li>Inside the house</li><li>Won't sit still? Wait till it falls asleep.</li></ul>
     <ul class="thumbs" id="thumbs"></ul>
-    <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="p1 pick-label" aria-describedby="h-photos up-to e-photos"></span>
-    <span class="hint" id="up-to">Up to 6.</span>
+    <span class="btn pick"><span id="pick-label">Add photos (up to 6)</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="p1 pick-label" aria-describedby="h-photos e-photos"></span>
     <p class="err" id="e-photos" role="alert"></p>
     <p class="tip" id="t-photos" role="status"></p>
   </div>
@@ -189,8 +208,28 @@
   </fieldset>
   </div></section>
 
-  <section class="card card--peri" aria-labelledby="p2"><h2 id="p2"><i>2</i>How big is it?</h2><div class="in">
-  <fieldset class="q" id="q-age" aria-labelledby="p2">
+  <section class="card card--peri" aria-labelledby="p2"><h2 id="p2"><i>2</i>Tell us about it</h2><div class="in">
+  <div class="q">
+    <span class="hint" id="h-about">How you found it, shy or friendly, and a little about you. Any language is fine.</span>
+    <textarea id="f-about" name="about" maxlength="1500" aria-labelledby="p2" aria-describedby="h-about"></textarea>
+    <p class="tip" id="t-about" role="status"></p>
+  </div>
+  <div class="q" id="q-contact" role="group" aria-labelledby="l-contact" aria-describedby="h-contact">
+    <span class="lab" id="l-contact">What contact can we put on the post?</span>
+    <span class="hint" id="h-contact">Phone number helps more, people call or WhatsApp. Instagram helps them see who you are. Some spam calls can also come. We remove it when the cat is adopted.</span>
+    <div class="pair">
+      <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
+      <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
+    </div>
+    <p class="err" id="e-contact" role="alert"></p>
+    <div id="fb-row"><label class="guess">No Instagram? Your Facebook name or link<input id="f-facebook" name="facebook" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="200" aria-describedby="h-facebook"></label>
+    <p class="hint" id="h-facebook">Only for us, we don't post it. Don't have one? Tell us a little about yourself above.</p></div>
+    <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
+  </div>
+  </div></section>
+
+  <section class="card card--sky" aria-labelledby="p3"><h2 id="p3"><i>3</i>How big is it?</h2><div class="in">
+  <fieldset class="q" id="q-age" aria-labelledby="p3">
     <span class="hint">Go by what it can do. <a href="found-kitten-pune.html">More on telling the age</a>.</span>
     <div class="sizes">
       <label class="size" style="order:1"><input type="radio" name="age_group" value="tiny_alone"><span class="row"><span class="pic"><svg viewBox="8 46 222 116" aria-hidden="true" focusable="false">
@@ -220,17 +259,17 @@
           <path d="M202 136c14 1 22 7 22 16h-50"/>
         </g>
       </svg></span><span>Tiny, and its mother is there</span></span></label>
-      <label class="size" style="order:5"><input type="radio" name="age_group" value="kitten"><span class="row"><span class="pic"><img src="assets/webp/form-size-walking.webp" alt="" width="288" height="240" loading="lazy"></span><span>Walking, playing, eating on its own</span></span></label>
-      <label class="size" style="order:7"><input type="radio" name="age_group" value="bigger"><span class="row"><span class="pic"><img src="assets/webp/form-size-bigger.webp" alt="" width="288" height="240" loading="lazy"></span><span>Bigger than that, but not full size</span></span></label>
-      <label class="size" style="order:9"><input type="radio" name="age_group" value="grown"><span class="row"><span class="pic"><img src="assets/webp/form-size-full.webp" alt="" width="288" height="240" loading="lazy"></span><span>Full size, or more than 5 months</span></span></label>
+      <label class="size" style="order:5"><input type="radio" name="age_group" value="kitten"><span class="row"><span class="pic"><img src="assets/webp/form-size-walking.webp" alt="" width="288" height="240"></span><span>Walking, playing, eating on its own</span></span></label>
+      <label class="size" style="order:7"><input type="radio" name="age_group" value="bigger"><span class="row"><span class="pic"><img src="assets/webp/form-size-bigger.webp" alt="" width="288" height="240"></span><span>Bigger than that, but not full size</span></span></label>
+      <label class="size" style="order:9"><input type="radio" name="age_group" value="grown"><span class="row"><span class="pic"><img src="assets/webp/form-size-full.webp" alt="" width="288" height="240"></span><span>Full size, or more than 5 months</span></span></label>
       <label class="size" style="order:11"><input type="radio" name="age_group" value="unknown"><span class="row"><span class="pic"><b aria-hidden="true">?</b></span><span>Can't make out</span></span></label>
       <p class="tip" id="t-age" role="status"></p>
     </div>
-    <label class="guess" id="guess-row">Any guess? It is okay if it is wrong.<input id="f-age" name="age" type="text" autocomplete="off" maxlength="60" placeholder="like 2 months"></label>
+    <label class="guess" id="guess-row" hidden>Any guess? It is okay if it is wrong.<input id="f-age" name="age" type="text" autocomplete="off" maxlength="60" placeholder="like 2 months"></label>
   </fieldset>
   </div></section>
 
-  <section class="card card--sage" aria-labelledby="p3"><h2 id="p3"><i>3</i>Small things that help a lot</h2><div class="in">
+  <section class="card card--sage" aria-labelledby="p4"><h2 id="p4"><i>4</i>Small things that help a lot</h2><div class="in">
   <fieldset class="q" id="q-neutered" hidden>
     <legend>Neutered?</legend>
     <div class="seg">
@@ -258,6 +297,17 @@
     </div>
     <p class="tip" id="t-vaccinated" role="status"></p>
   </fieldset>
+  <fieldset class="q" id="q-doses" hidden>
+    <legend>One or two doses (or three)?</legend>
+    <span class="hint">Each vet visit counts as one.</span>
+    <div class="seg seg--doses">
+      <label><input type="radio" name="doses" value="1"><span>1</span></label>
+      <label><input type="radio" name="doses" value="2"><span>2</span></label>
+      <label><input type="radio" name="doses" value="3"><span>3</span></label>
+      <label><input type="radio" name="doses" value="unknown"><span>Don't know</span></label>
+    </div>
+    <p class="tip">Remember to hand over the vaccination records to the adopter.</p>
+  </fieldset>
   <fieldset class="q" id="q-litter_trained">
     <legend>House/litter trained?</legend>
     <div class="seg">
@@ -267,41 +317,6 @@
     </div>
     <p class="tip" id="t-litter_trained" role="status"></p>
   </fieldset>
-  </div></section>
-
-  <section class="card card--sky" aria-labelledby="p4"><h2 id="p4"><i>4</i>Area and contact</h2><div class="in">
-  <div class="q" id="q-area">
-    <label class="lab" for="f-area">Where is the cat?</label>
-    <span class="hint" id="h-area">Only the area. Please don't write the full address here. Talk first, full address later.</span>
-    <select id="f-area" name="area" aria-describedby="h-area e-area">
-        <option value="">Pick the area</option>
-        <optgroup label="Pune: Kharadi, Hadapsar side"><option>Chandan Nagar</option><option>Dhanori</option><option>Fursungi</option><option>Ghorpadi</option><option>Hadapsar</option><option>Kalyani Nagar</option><option>Kesnand</option><option>Kharadi</option><option>Koregaon Park</option><option>Lohegaon</option><option>Magarpatta</option><option>Manjri</option><option>Mundhwa</option><option>Nagar Road</option><option>Viman Nagar</option><option>Vishrantwadi</option><option>Wadgaon Sheri</option><option>Wagholi</option><option>Wanowrie</option><option>Yerwada</option></optgroup>
-        <optgroup label="Pune: Kothrud, Baner side"><option>Aundh</option><option>Balewadi</option><option>Baner</option><option>Bavdhan</option><option>Hinjewadi</option><option>Karve Nagar</option><option>Kothrud</option><option>Mahalunge</option><option>Pashan</option><option>Shivane</option><option>Sus</option><option>Warje</option></optgroup>
-        <optgroup label="Pune: Katraj, Kondhwa side"><option>Ambegaon</option><option>Bibwewadi</option><option>Dhankawadi</option><option>Dhayari</option><option>Katraj</option><option>Khadakwasla</option><option>Kondhwa</option><option>Market Yard</option><option>Mohammadwadi</option><option>NIBM</option><option>Narhe</option><option>Pisoli</option><option>Satara Road</option><option>Sinhagad Road</option><option>Undri</option></optgroup>
-        <optgroup label="Pune: the middle of the city"><option>Camp</option><option>Deccan</option><option>Dhole Patil Road</option><option>Erandwane</option><option>Khadki</option><option>Lokmanya Nagar</option><option>Peth areas</option><option>Sahakar Nagar</option><option>Shivajinagar</option><option>Swargate</option></optgroup>
-        <optgroup label="Pimpri-Chinchwad (PCMC)"><option>Bhosari</option><option>Charholi</option><option>Chikhali</option><option>Chinchwad</option><option>Dapodi / Kasarwadi</option><option>Dighi</option><option>Kalewadi</option><option>Moshi</option><option>Nigdi</option><option>Pimple Gurav</option><option>Pimple Nilakh</option><option>Pimple Saudagar</option><option>Pimpri</option><option>Punawale</option><option>Rahatani</option><option>Ravet</option><option>Sangvi</option><option>Talawade</option><option>Tathawade</option><option>Thergaon</option><option>Wakad</option></optgroup>
-        <option value="other">My area is not in this list</option>
-        <option value="outside">Outside Pune and PCMC</option>
-    </select>
-    <label class="guess" id="area-row" hidden>Which area?<input id="f-area-other" name="area_other" type="text" autocomplete="off" maxlength="60" placeholder="only the area, not the address"></label>
-    <p class="err" id="e-area" role="alert"></p>
-  </div>
-  <div class="q" id="q-contact" role="group" aria-labelledby="l-contact" aria-describedby="h-contact">
-    <span class="lab" id="l-contact">What contact can we put on the post?</span>
-    <span class="hint" id="h-contact">One is enough. Phone number helps more, people call or WhatsApp. Some spam calls can also come. We remove it when the cat is adopted.</span>
-    <div class="pair">
-      <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
-      <label>Or Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
-    </div>
-    <p class="err" id="e-contact" role="alert"></p>
-    <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
-  </div>
-  <div class="q">
-    <label class="lab" for="f-about">Tell us about it</label>
-    <span class="hint" id="h-about">How you found it, shy or friendly. Any language is fine.</span>
-    <textarea id="f-about" name="about" maxlength="1500" aria-describedby="h-about"></textarea>
-    <p class="tip" id="t-about" role="status"></p>
-  </div>
   </div></section>
 
   <div class="trap" aria-hidden="true"><label>Leave this empty<input name="trap" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -415,7 +430,7 @@
   // TIPS: what was picked in a question -> the line under it. WORDS: what was typed in "Tell us about it" -> one line, the first that fits.
   var TIPS = {
     age: { from: 'age_group',
-      tiny_alone:  'A tiny one can\'t wait for this form, we don\'t read it every day. Keep it warm, and ask the watchman if he has seen the mother. <a href="found-kitten-pune.html">Please read this now</a>, and ' + IG + ' also.',
+      tiny_alone:  'A tiny one can\'t wait for this form, we don\'t read it every day. Keep kitten warm, and ask the watchman if he has seen the mother. <a href="found-kitten-pune.html">Please read this now</a>, and ' + IG + ' also.',
       tiny_mother: 'Very good, please keep them together. They can look for a home from about 1½ months.',
       bigger:      'Most experienced rescuers and NGOs neuter/spay at 5-6 months. Ask your vet when is the best time to neuter/spay yours.',
       unknown:     'Most people can\'t, it is hard. We will guess from the photos.' },
@@ -423,8 +438,8 @@
       not_yet:     'That\'s okay. We post big cats after it is done, so please try, and tell us here when it is.',
       unknown:     'A vet can tell you quickly. We post big cats after it is done.' },
     dewormed: { from: 'dewormed',
-      not_yet:     'That\'s okay. If you can do only one thing, do this one. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.',
-      unknown:     'If you found it outside, most likely not. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.' },
+      not_yet:     'If you can do only one thing, do this one. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.',
+      unknown:     'If you found it outside, it will benefit even more from deworming. Ask your vet. Commonly available liquid medication says 1 ml for 1 kg, so half a ml for a half-kilo kitten. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.' },
     vaccinated: { from: 'vaccinated',
       not_yet:     'That\'s okay, vets cost money, we know. The first one is at about 2 months, the next at about 3.' },
     litter_trained: { from: 'litter_trained',
@@ -511,7 +526,7 @@
       b.addEventListener('click', function () { if (busy) return; photos.splice(i, 1); err('e-photos'); tip('t-photos'); drawThumbs(); save(); });
       li.appendChild(im); li.appendChild(b); list.appendChild(li);
     });
-    $('pick-label').textContent = photos.length ? 'Add more photos' : 'Add photos';
+    $('pick-label').textContent = photos.length ? 'Add more photos' : 'Add photos (up to 6)';
     $('f-photos').closest('.pick').style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
   }
 
@@ -531,7 +546,7 @@
   });
 
   // ---- a draft on this phone only, so going back or a closed page loses nothing. Cleared once the cat is sent.
-  var FIELDS = ['phone', 'instagram', 'rescuer_name', 'area', 'area_other', 'age_group', 'age', 'how_many', 'neutered', 'dewormed', 'vaccinated', 'litter_trained', 'about', 'keep', 'consent'];
+  var FIELDS = ['phone', 'instagram', 'facebook', 'rescuer_name', 'area', 'area_other', 'age_group', 'age', 'how_many', 'neutered', 'dewormed', 'vaccinated', 'doses', 'litter_trained', 'about', 'keep', 'consent'];
   var draft = '';
   try { draft = sessionStorage.getItem('cat-draft') || ''; } catch (e) {}
   function read() { var o = {}; FIELDS.forEach(function (k) { o[k] = val(form, k); }); return o; }
@@ -577,6 +592,9 @@
   function showExtras() {
     $('area-row').hidden = val(form, 'area') !== 'other';
     $('q-neutered').hidden = val(form, 'age_group') !== 'grown';
+    $('q-doses').hidden = val(form, 'vaccinated') !== 'yes';
+    $('fb-row').hidden = !!val(form, 'instagram');
+    $('guess-row').hidden = !/^(tiny_mother|kitten|bigger|grown)$/.test(val(form, 'age_group'));
     if (val(form, 'area') === 'outside') err('e-area', T.outside); else if ($('e-area').textContent === T.outside) err('e-area');
     tips();
     $('keep-help').hidden = !/^(no|some_days)$/.test(val(form, 'keep'));
@@ -627,12 +645,16 @@
     function bad(box, msg, at, focus) { err(box, msg); first = first || [at, focus]; }
     ['e-photos', 'e-area', 'e-contact', 'e-consent', 'e-send'].forEach(function (x) { err(x); });
     f.phone = tenDigits(f.phone); f.instagram = igName(f.instagram);
+    // An answer to a question that is no longer on the page does not go.
     if (f.age_group !== 'grown') f.neutered = '';
+    if (f.vaccinated !== 'yes') f.doses = '';
+    if (f.instagram) f.facebook = '';
+    if ($('guess-row').hidden) f.age = '';
     var where = f.area; if (where === 'other') f.area = f.area_other; delete f.area_other;
-    if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
     if (where === 'outside') bad('e-area', T.outside, 'q-area', 'f-area');
     else if (!where) bad('e-area', T.noArea, 'q-area', 'f-area');
     else if (!f.area) bad('e-area', T.whichArea, 'q-area', 'f-area-other');
+    if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
     if (!phoneTyped && !f.instagram) bad('e-contact', T.noContact, 'q-contact', 'f-phone');
     else if (phoneTyped && !/^[6-9]\d{9}$/.test(f.phone)) bad('e-contact', T.phone, 'q-contact', 'f-phone');
     else if (f.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(f.instagram)) bad('e-contact', T.insta, 'q-contact', 'f-instagram');
@@ -654,7 +676,7 @@
   $('another').addEventListener('click', function () {
     var keep = read();
     form.reset(); photos = []; drawThumbs(); tip('t-photos');
-    fill({ phone: keep.phone, instagram: keep.instagram, rescuer_name: keep.rescuer_name, area: keep.area, area_other: keep.area_other });
+    fill({ phone: keep.phone, instagram: keep.instagram, facebook: keep.facebook, rescuer_name: keep.rescuer_name, area: keep.area, area_other: keep.area_other });
     $('done').hidden = true; form.hidden = false; goTo('q-photos', 'f-photos');
   });
 
