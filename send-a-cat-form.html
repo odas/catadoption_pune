@@ -84,6 +84,7 @@
 .tip.now{background:var(--ink);color:var(--white);}
 .prose .tip.now a{color:var(--butter);}
 .prose .tip.now a:hover{background:none;}
+.tip a{overflow-wrap:anywhere;}
 .tip:empty{display:none;}
 .prose .do{list-style:none;display:grid;gap:0.3rem;margin:0;font-weight:600;}
 .prose .do li{position:relative;margin:0;padding-left:1.7rem;line-height:1.45;}
@@ -219,8 +220,9 @@
     <span class="hint" id="h-contact">Phone number helps more, people call or WhatsApp. Instagram helps them see who you are. Some spam calls can also come. We remove it when the cat is adopted.</span>
     <div class="pair">
       <label>Phone number<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-contact"></label>
-      <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
+      <label>Instagram ID<input id="f-instagram" name="instagram" type="text" placeholder="like catadoption_pune" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
     </div>
+    <p class="tip" id="t-insta" role="status"></p>
     <p class="err" id="e-contact" role="alert"></p>
     <div id="fb-row"><label class="guess">No Instagram? Your Facebook name or link<input id="f-facebook" name="facebook" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="200" aria-describedby="h-facebook"></label>
     <p class="hint" id="h-facebook">Only for us, we don't post it. Don't have one? Tell us a little about yourself above.</p></div>
@@ -348,7 +350,7 @@
     <form class="send-form" id="upd" novalidate>
       <p style="margin:0">Tell us here when the cat is adopted, or when you want something changed or taken down.</p>
       <div class="q" id="q-ucontact">
-        <label class="lab" for="u-contact">The phone number or Instagram name on the post</label>
+        <label class="lab" for="u-contact">The phone number or Instagram ID on the post</label>
         <input id="u-contact" name="contact" type="text" autocomplete="off" autocapitalize="none" maxlength="60" aria-describedby="e-ucontact">
         <p class="err" id="e-ucontact" role="alert"></p>
       </div>
@@ -417,11 +419,11 @@
     six:      'We can take 6 photos, so we kept the first 6.',
     opening:  'Opening your photos…',
     unread:   'We couldn\'t open one of your photos. Please take a screenshot of it on your phone, and add the screenshot.',
-    noContact:'Please give one contact for the post, a phone number or an Instagram name.',
-    phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram name.',
-    insta:    'Please check this Instagram name. It can only have letters, numbers, dots and underscores.',
+    noContact:'Please give one contact for the post, a phone number or an Instagram ID.',
+    phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram ID.',
+    insta:    'Please check this Instagram ID. It is the one at the top of your profile, like catadoption_pune. It can only have letters, numbers, dots and underscores, no spaces.',
     consent:  'Please tick this box. We can\'t post the cat without your yes.',
-    uContact: 'Please give the phone number or Instagram name on the post, so we can find it.',
+    uContact: 'Please give the phone number or Instagram ID on the post, so we can find it.',
     uWhat:    'Please pick one.',
     fix:      'Something above needs a look before this can go.'
   };
@@ -471,6 +473,8 @@
     Object.keys(TIPS).forEach(function (k) { tip('t-' + k, TIPS[k][val(form, TIPS[k].from)]); });
     var size = form.querySelector('[name=age_group]:checked'), at = $('t-age');       // right under the size that was picked
     at.style.order = size ? +size.parentNode.style.order + 1 : 99; at.classList.toggle('now', !!size && size.value === 'tiny_alone');
+    var ig = igName(val(form, 'instagram'));              // a typing slip shows when the link opens the wrong page, or none
+    tip('t-insta', /^[A-Za-z0-9._]{2,30}$/.test(ig) && 'Is this you? Tap to check: <a href="https://www.instagram.com/' + ig + '/" target="_blank" rel="noopener">instagram.com/' + ig + '</a>');
     var t = val(form, 'about'), hit = WORDS.filter(function (w) { return w[0].test(t); })[0];
     tip('t-about', hit && hit[1]);
   }
