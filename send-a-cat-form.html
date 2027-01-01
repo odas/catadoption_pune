@@ -56,8 +56,9 @@
 .tip{background:var(--sky);border-radius:var(--r-sm);padding:0.7rem 0.9rem;line-height:1.5;margin:0.3rem 0 0;}
 .prose .tip{margin:0.3rem 0 0;}
 .tip:empty{display:none;}
-.why summary{cursor:pointer;padding:0.6rem 0;text-decoration:underline;text-underline-offset:4px;}
-.prose .why p{margin:0 0 0.4rem;}
+.prose .family{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0.9rem;align-items:center;margin:0.3rem 0 0.4rem;}
+.family img{width:132px;height:99px;object-fit:cover;border-radius:var(--r-sm);}
+.prose .family figcaption{margin:0;color:var(--ink);font-size:1rem;line-height:1.5;}
 .opt{display:flex;gap:0.75rem;align-items:flex-start;padding:0.65rem 0;line-height:1.5;cursor:pointer;}
 .opt input{flex:none;width:1.5rem;height:1.5rem;margin:0.05rem 0 0;accent-color:var(--ink);}
 .pick{position:relative;justify-self:start;cursor:pointer;}
@@ -117,11 +118,12 @@
 
 <form class="send-form" id="cat" novalidate>
 
-  <p style="margin:0">The kitten stays at your place till someone adopts. We have no shelter, only a page and many people who like cats. Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
+  <p style="margin:0">The kitten stays at your place till someone adopts. We have no shelter, only a page. Is it hurt? Please <a href="resources.html">call for help first</a>.</p>
 
   <div class="q" id="q-photos">
     <span class="lab" id="l-photos">Photos</span>
-    <span class="hint" id="h-photos">Up to 6. In the daytime, inside the house, no flash. Won't sit still? Wait till it falls asleep. Brothers and sisters can come together. A big cat gets its own form.</span>
+    <span class="hint" id="h-photos">Up to 6. In the daytime, inside the house, no flash. Won't sit still? Wait till it falls asleep. A big cat gets its own form.</span>
+    <figure class="family"><img src="assets/webp/adopt-card-kittens-red-bed-640.webp" alt="Four kittens from one family, together on a red bed" width="640" height="427"><figcaption>Brothers and sisters can come together.</figcaption></figure>
     <ul class="thumbs" id="thumbs"></ul>
     <span class="btn pick"><span id="pick-label">Add photos</span><input id="f-photos" type="file" accept="image/*" multiple aria-labelledby="l-photos pick-label" aria-describedby="h-photos e-photos"></span>
     <p class="err" id="e-photos" role="alert"></p>
@@ -172,7 +174,7 @@
   </fieldset>
 
   <fieldset class="q tri" id="q-litter_trained">
-    <legend>Litter trained?</legend>
+    <legend>House/litter trained?</legend>
     <div class="chips">
     <label class="chip"><input type="radio" name="litter_trained" value="yes"><span>Yes</span></label>
     <label class="chip"><input type="radio" name="litter_trained" value="not_yet"><span>Not yet</span></label>
@@ -206,13 +208,12 @@
       <label>Instagram name<input id="f-instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="100" aria-describedby="e-contact"></label>
     </div>
     <p class="err" id="e-contact" role="alert"></p>
-    <details class="why"><summary>Don't want to give yours?</summary><p>Give the number of a friend, or someone at home who will pick up. Just ask them first.</p></details>
     <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
   </div>
 
   <div class="q">
     <label for="f-about">Tell us about it</label>
-    <span class="hint" id="h-about">How you found it, how many there are, male or female if you know, shy or friendly. Any language is fine.</span>
+    <span class="hint" id="h-about">How you found it, how many there are, shy or friendly. Any language is fine.</span>
     <textarea id="f-about" name="about" maxlength="1500" aria-describedby="h-about"></textarea>
     <p class="tip" id="t-about" role="status"></p>
   </div>
@@ -223,13 +224,13 @@
     <label class="opt"><input type="radio" name="keep" value="yes"><span>Yes</span></label>
     <label class="opt"><input type="radio" name="keep" value="some_days"><span>Only for some days</span></label>
     <label class="opt"><input type="radio" name="keep" value="no"><span>No</span></label>
-    <p id="keep-help" hidden>You can still send this. Please also ask family and friends if someone can keep it for now. That works more often than people think.</p>
+    <p class="tip" id="keep-help" role="status" hidden>I'm sorry, we may not be able to post. It can take a week, it can take a month. That's how it is in Pune. You might consider finding an NGO or a shelter instead. We are a noticeboard run by volunteers.</p>
   </fieldset>
 
   <div class="trap" aria-hidden="true"><label>Leave this empty<input name="trap" type="text" tabindex="-1" autocomplete="off"></label></div>
 
   <div class="q part" id="q-consent">
-    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, and tag me, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
+    <label class="opt"><input type="checkbox" name="consent" value="yes" aria-describedby="e-consent"><span>You can post these photos and this contact on your website, Instagram, Facebook and YouTube, to find the cat a home. They are mine, or the person they belong to said yes.</span></label>
     <p class="err" id="e-consent" role="alert"></p>
   </div>
 
@@ -324,7 +325,7 @@
     six:      'We can take 6 photos, so we kept the first 6.',
     opening:  'Opening your photos…',
     unread:   'We couldn\'t open one of your photos. Please take a screenshot of it on your phone, and add the screenshot.',
-    noContact:'Please give one contact for the post, a phone number or an Instagram name. It can be a friend\'s number if they say yes.',
+    noContact:'Please give one contact for the post, a phone number or an Instagram name.',
     phone:    'Please check this phone number. We need the 10 digits of an Indian mobile number. Or leave it blank and give your Instagram name.',
     insta:    'Please check this Instagram name. It can only have letters, numbers, dots and underscores.',
     consent:  'Please tick this box. We can\'t post the cat without your yes.',
@@ -339,14 +340,14 @@
     age: { from: 'age_group',
       tiny_alone:  'A tiny one can\'t wait for this form, we don\'t read it every day. Keep it warm, and ask the watchman if he has seen the mother. <a href="found-kitten-pune.html">Please read this now</a>, and ' + IG + ' also.',
       tiny_mother: 'Very good, please keep them together. They can look for a home from about 1½ months.',
-      bigger:      'At around 5 months it is time to neuter, boys and girls both.',
+      bigger:      'Most experienced rescuers and NGOs neuter/spay at 5-6 months. Ask your vet when is the best time to neuter/spay yours.',
       unknown:     'Most people can\'t, it is hard. We will guess from the photos.' },
     neutered: { from: 'neutered',
       not_yet:     'That\'s okay. We post big cats after it is done, so please try, and tell us here when it is.',
       unknown:     'A vet can tell you quickly. We post big cats after it is done.' },
     dewormed: { from: 'dewormed',
-      not_yet:     'That\'s okay. If you can do only one thing, do this one. Ask the vet how much to give. <a href="deworming-kittens-pune.html">How we do it</a>.',
-      unknown:     'If you found it outside, most likely not. Ask the vet how much to give. <a href="deworming-kittens-pune.html">How we do it</a>.' },
+      not_yet:     'That\'s okay. If you can do only one thing, do this one. Commonly available liquid medication says 1 ml/kg. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.',
+      unknown:     'If you found it outside, most likely not. Commonly available liquid medication says 1 ml/kg. Kitten needs to get the full dose to benefit from the medicine. Check with your vet for full info. <a href="deworming-kittens-pune.html">How we do it</a>.' },
     vaccinated: { from: 'vaccinated',
       not_yet:     'That\'s okay, vets cost money, we know. The first one is at about 2 months, the next at about 3.' },
     litter_trained: { from: 'litter_trained',
