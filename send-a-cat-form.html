@@ -226,7 +226,7 @@
     <p class="tip" id="t-insta" role="status"></p>
     <p class="err" id="e-contact" role="alert"></p>
     <div id="fb-row"><label class="guess">No Instagram? Your Facebook name or link<input id="f-facebook" name="facebook" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="200" aria-describedby="h-facebook"></label>
-    <p class="hint" id="h-facebook">Only for us, we don't post it. Don't have one? Tell us a little about yourself above.</p></div>
+    <p class="hint" id="h-facebook">Don't have one? Tell us a little about yourself above.</p></div>
     <label class="guess">Name of the person to call<input id="f-name" name="rescuer_name" type="text" autocomplete="given-name" maxlength="60" placeholder="first name is fine"></label>
   </div>
   </div></section>
@@ -663,7 +663,7 @@
     if (!photos.length) bad('e-photos', T.noPhoto, 'q-photos', 'f-photos');
     if (!phoneTyped && !f.instagram) bad('e-contact', T.noContact, 'q-contact', 'f-phone');
     else if (phoneTyped && !/^[6-9]\d{9}$/.test(f.phone)) bad('e-contact', T.phone, 'q-contact', 'f-phone');
-    else if (/^(\d)\1{9}$|^9876543210$/.test(f.phone)) bad('e-contact', T.fake, 'q-contact', 'f-phone');
+    else if (/^(\d)\1{9}$/.test(f.phone)) bad('e-contact', T.fake, 'q-contact', 'f-phone');
     else if (f.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(f.instagram)) bad('e-contact', T.insta, 'q-contact', 'f-instagram');
     if (f.consent !== 'yes') bad('e-consent', T.consent, 'q-consent', null);
     if (first) { err('e-send', T.fix); return goTo(first[0], first[1]); }
